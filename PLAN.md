@@ -84,12 +84,13 @@ Animation and scrolling smoothness are acceptance criteria, not polish:
 ### Phase 0 — Design (current)
 - [x] Reference analysis, scope, architecture
 - [x] Public repo created
-- [ ] Mockup v5 set presented and **approved by owner** (gate: no UI code before this)
+- [x] Mockup v6 set **approved by owner 2026-12-15** (gate cleared, Phase 1 started)
 
 ### Phase 1 — Skeleton + auth
 - Compose app shell with approved design system, navigation, theming (seed colors, dark/black)
 - TDLib integration, login flow (api_id/hash -> phone -> code -> 2FA), session persistence
-- GitHub Actions: debug APK on push, split APKs, release `debug` tag
+- GitHub Actions: debug APK on push, release `debug` tag
+- **Split APK per ABI for BOTH debug and release** (owner, 2026-12-15): armeabi-v7a, arm64-v8a, x86_64; no universal APK
 
 ### Phase 2 — Files MVP
 - Saved Messages + channel folders, create/rename folder (channel)
