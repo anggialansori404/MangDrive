@@ -122,3 +122,62 @@ dark, or pure-black theme recolors Mang together with the whole UI — see
 - Realistic Indonesian file/folder names and sizes; no invented metrics —
   storage numbers are labelled as the user's own Telegram usage summary.
 - Empty/error/loading states to be mocked in v2 if v1 direction is approved.
+
+## Design reference source (owner instruction, 2026-12-15)
+
+**Source of truth: https://m3.material.io/** — study the official Material 3
+guidelines directly before designing or building any screen; the Twinkle
+reference image and our mockups are interpretations, m3.material.io wins on
+conflict. Pages studied 2026-12-15:
+
+- Building with M3 Expressive — https://m3.material.io/blog/building-with-m3-expressive
+- Motion overview — https://m3.material.io/m3/pages/motion-overview/
+- Motion physics in Compose — https://m3.material.io/blog/m3-expressive-motion-theming
+- Color roles — https://m3.material.io/styles/color/roles
+- Shape / shape morph — https://m3.material.io/styles/shape/shape-morph
+- Typography tokens — https://m3.material.io/styles/typography/type-scale-tokens
+- Navigation bar — https://m3.material.io/components/navigation-bar
+- Search — https://m3.material.io/components/search/specs
+- M3 for Jetpack Compose — https://m3.material.io/develop/android/jetpack-compose
+
+Key takeaways applied to MangDrive:
+
+1. **Expressive tactics**: variety of shapes, rich/nuanced color, typography
+   guiding attention, containment for emphasis, fluid natural motion.
+   Expressiveness guides attention to key actions; it is not decoration.
+2. **Motion physics, not tweens**: two schemes (Expressive = recommended,
+   overshoot/bounce; Standard = utilitarian). Use theme motion tokens:
+   spatial springs (position/size/shape, may overshoot) vs effects springs
+   (color/opacity, never overshoot), each in fast/default/slow. Springs
+   interrupt and retarget from current velocity — that is the smoothness.
+   In Compose: `MaterialExpressiveTheme` + `MaterialTheme.motionScheme`.
+3. **Color roles, never hard-coded hex**: primary = key actions (FAB, active
+   states), secondary = selected nav state and recessive elements, tertiary
+   = small special emphasis (badges — and Mang's cap). Surface container
+   levels (lowest→highest) create depth instead of shadows/opacity. Dynamic
+   color derives the whole scheme from one source color, so every element —
+   including Mang — must reference roles.
+4. **Shape library**: 35 expressive shapes (cookie/scallop/clover/heart…)
+   with built-in shape morphing. Our scalloped icon holders map to this
+   library (`MaterialShapes` in Compose); morph on state change (e.g.
+   upload FAB → sheet, loading indicator morphing while transferring).
+5. **Emphasized typography**: 15 baseline + 15 emphasized styles; emphasized
+   for headlines, primary actions, selected items, unread/active states.
+6. **Navigation bar (Expressive update, May 2025)**: the baseline bar is no
+   longer recommended — the **flexible navigation bar** replaces it (shorter,
+   horizontal items in medium windows). 3–5 destinations, fixed positions,
+   filled icon + bold label when selected, outlined + medium when not,
+   active label uses the secondary role, labels always visible (1–2 words),
+   full label visible up to 2x text scaling. Our "Standar" navbar style
+   must therefore be the flexible bar, not the old baseline.
+7. **Search**: contained style is the expressive one (filled container,
+   expressive motion, rounded); margins shrink 24dp→12dp when focused.
+8. **Compose-first**: Compose Material 3 1.5.0 stable carries the expressive
+   components; build with the official components first, custom-draw only
+   what Material does not provide (wavy nav shapes, Mang).
+
+Mockup audit notes (v5 vs source): nav icons should switch outlined→filled
+on selection; selected labels/headlines use emphasized styles; surfaces
+should map to surfaceContainer levels rather than one flat card color;
+"Standar" style = flexible nav bar. Apply these in the build (or a v6
+mockup pass if the owner wants to see them first).
