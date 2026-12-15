@@ -60,9 +60,10 @@ androidComponents {
             val abi = output.filters
                 .firstOrNull { it.filterType == com.android.build.api.variant.FilterConfiguration.FilterType.ABI }
                 ?.identifier ?: "universal"
-            output.outputFileName.set(
-                "MangDrive-${variant.versionName.get()}-$abi-${variant.buildType}.apk"
-            )
+            (output as com.android.build.api.variant.ApplicationVariantOutput)
+                .outputFileName.set(
+                    "MangDrive-${android.defaultConfig.versionName}-$abi-${variant.buildType}.apk"
+                )
         }
     }
 }
