@@ -5,7 +5,7 @@ Saved Messages is your home folder, and Telegram channels you pick become
 folders — browse, upload, download, preview, and organize files from your
 phone with a Material 3 Expressive interface.
 
-> Status: **design phase**. UI/UX mockups v1 are in `docs/mockups/` and must
+> Status: **design phase**. UI/UX mockups v2 (with Mang, the vector mascot) are in `docs/mockups/` and must
 > be approved before the app UI is built. See `PLAN.md` and `DESIGN.md`.
 
 ## Why
@@ -51,7 +51,7 @@ encryption, desktop/web companions.
 
 ## Mockups
 
-Design v1 (awaiting approval): see `docs/mockups/` and `DESIGN.md`.
+Design v2 (awaiting approval): see `docs/mockups/` and `DESIGN.md`.
 
 ## License
 
