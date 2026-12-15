@@ -53,20 +53,7 @@ android {
     }
 }
 
-// Clear per-ABI APK names: MangDrive-<version>-<abi>-<buildType>.apk
-androidComponents {
-    onVariants { variant ->
-        variant.outputs.forEach { output ->
-            val abi = output.filters
-                .firstOrNull { it.filterType == com.android.build.api.variant.FilterConfiguration.FilterType.ABI }
-                ?.identifier ?: "universal"
-            (output as com.android.build.api.variant.ApplicationVariantOutput)
-                .outputFileName.set(
-                    "MangDrive-${android.defaultConfig.versionName}-$abi-${variant.buildType}.apk"
-                )
-        }
-    }
-}
+// Per-ABI APK naming is done in CI (rename step in workflows).
 
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2025.09.01")
