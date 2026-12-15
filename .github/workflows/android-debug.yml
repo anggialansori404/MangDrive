@@ -1,0 +1,54 @@
+name: Android debug APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-debug:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK platform 35
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mangdrive-debug-apks-per-abi
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Publish to debug prerelease
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: debug
+          name: MangDrive debug build
+          prerelease: true
+          body: |
+            Automated debug build from ${{ github.sha }}.
+            Split per ABI (no universal APK): arm64-v8a for most modern phones,
+            armeabi-v7a for older 32-bit devices, x86_64 for emulators.
+            Phase 1 skeleton: design system, screens, settings, auth UI.
+            TDLib native layer is not linked yet — login reports that honestly;
+            use the labelled demo mode to explore the UI.
+          files: app/build/outputs/apk/debug/*.apk
