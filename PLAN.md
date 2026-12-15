@@ -47,12 +47,44 @@ Key rules:
 - Local index is a cache, never the source of truth; Telegram is.
 - No analytics, no relay, no ads in MVP.
 
+## Storage tech stack
+
+Cloud side (the actual files):
+- **TDLib** (official Telegram Database Library, MTProto) — auth, message/file
+  transfer, resumable up/download. No Bot API (20 MB bot limit), no relay server.
+- Files live as Telegram messages/documents: **Saved Messages = home folder**,
+  private channels = folders. Per-file cap 2,000,000,000 bytes (standard account).
+
+Local side (on-device only):
+- **Room** (SQLite) — file/folder index cache, transfer queue, favorites.
+  Cache only; Telegram remains the source of truth.
+- **DataStore** — settings: theme, seed color, navbar style, folder view.
+- **Android Keystore**-backed encrypted storage — `api_hash` and session secrets.
+- App-specific cache dir with LRU size cap — thumbnails (Coil), previews,
+  partial downloads; user-visible downloads go through MediaStore/SAF.
+- **WorkManager + foreground service** — durable transfer queue that survives
+  process death, with progress notifications.
+
+## Smoothness requirements (owner, 2026-12-15)
+
+Animation and scrolling smoothness are acceptance criteria, not polish:
+- Material 3 Expressive motion: spring physics (expressive MotionScheme),
+  shared-element transitions into file detail, predictive back, animated
+  nav indicator and wavy progress; Mang blink/wave on Canvas.
+- 60/120 fps targets: LazyColumn/LazyGrid with stable keys, immutable UI
+  models, deferred reads (graphicsLayer/derivedStateOf), no work on the
+  main thread; TDLib progress events throttled before reaching the UI.
+- Coil thumbnail pipeline with memory+disk cache and crossfade; Paging 3
+  for large folders so lists never load everything at once.
+- Baseline Profiles + R8 for startup; Macrobenchmark/jank checks in CI
+  before releases; test on a mid-range device, not only flagship.
+
 ## Phases
 
 ### Phase 0 — Design (current)
 - [x] Reference analysis, scope, architecture
 - [x] Public repo created
-- [ ] Mockup v1 set presented and **approved by owner** (gate: no UI code before this)
+- [ ] Mockup v5 set presented and **approved by owner** (gate: no UI code before this)
 
 ### Phase 1 — Skeleton + auth
 - Compose app shell with approved design system, navigation, theming (seed colors, dark/black)
