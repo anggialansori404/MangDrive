@@ -1,5 +1,7 @@
 package net.mangdev.mangdrive.ui
 
+import net.mangdev.mangdrive.ui.theme.MangMotion
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -30,7 +32,6 @@ import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -75,7 +76,6 @@ private sealed interface Route {
     data object Appearance : Route
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MangDriveApp(settingsRepository: SettingsRepository, tdClient: TdClient) {
     val settings by settingsRepository.settings.collectAsState(initial = AppSettings())
@@ -101,8 +101,8 @@ fun MangDriveApp(settingsRepository: SettingsRepository, tdClient: TdClient) {
                         AnimatedContent(
                             targetState = effectiveRoute,
                             transitionSpec = {
-                                val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Int>()
-                                val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+                                val spatial = MangMotion.defaultSpatialSpec<androidx.compose.ui.unit.IntOffset>()
+                                val effects = MangMotion.defaultEffectsSpec<Float>()
                                 (slideInHorizontally(spatial) { it / 6 } + fadeIn(effects))
                                     .togetherWith(
                                         slideOutHorizontally(spatial) { -it / 6 } + fadeOut(effects)

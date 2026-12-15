@@ -3,9 +3,7 @@ package net.mangdev.mangdrive.ui.theme
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialExpressiveTheme
-import androidx.compose.material3.MotionScheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -154,7 +152,6 @@ private val MangTypography = Typography(
     labelSmall = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium),
 )
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MangDriveTheme(settings: AppSettings, content: @Composable () -> Unit) {
     val dark = when (settings.themeMode) {
@@ -172,11 +169,10 @@ fun MangDriveTheme(settings: AppSettings, content: @Composable () -> Unit) {
     }
     if (dark && settings.pureBlack) scheme = scheme.pureBlack()
 
-    // Expressive motion scheme: spring physics tokens (spatial overshoots,
-    // effects never do) drive every Material component + our custom motion.
-    MaterialExpressiveTheme(
+    // Expressive motion: MangMotion spring tokens (spatial overshoots,
+    // effects never do) drive our custom motion; see Motion.kt.
+    MaterialTheme(
         colorScheme = scheme,
-        motionScheme = MotionScheme.expressive(),
         typography = MangTypography,
         content = content,
     )

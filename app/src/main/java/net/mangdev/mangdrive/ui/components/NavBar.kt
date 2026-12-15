@@ -1,5 +1,7 @@
 package net.mangdev.mangdrive.ui.components
 
+import net.mangdev.mangdrive.ui.theme.MangMotion
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
@@ -30,7 +32,6 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ShortNavigationBar
@@ -74,7 +75,6 @@ private fun Destination.icon(selected: Boolean): ImageVector = when (this) {
  * follow the same formulas. Selected = filled icon + bold secondary label
  * (M3 Expressive nav guidance); unselected = outlined + medium.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MangNavBar(
     style: NavbarStyle,
@@ -210,7 +210,6 @@ private fun WavyNavBar(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun NavItem(
     dest: Destination,
@@ -221,12 +220,12 @@ private fun NavItem(
     val isSelected = dest == selected
     val indicator by animateColorAsState(
         targetValue = if (isSelected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
-        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        animationSpec = MangMotion.fastEffectsSpec(),
         label = "navIndicator",
     )
     val scale by animateFloatAsState(
         targetValue = if (isSelected) 1f else 0.86f,
-        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+        animationSpec = MangMotion.fastSpatialSpec(),
         label = "navScale",
     )
     Column(
@@ -261,7 +260,6 @@ private fun NavItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun FloatingNavBar(
     selected: Destination,
@@ -288,7 +286,7 @@ private fun FloatingNavBar(
                 val container by animateColorAsState(
                     targetValue = if (isSelected) MaterialTheme.colorScheme.primaryContainer
                     else Color.Transparent,
-                    animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+                    animationSpec = MangMotion.fastEffectsSpec(),
                     label = "floatingIndicator",
                 )
                 Row(

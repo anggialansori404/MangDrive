@@ -1,5 +1,7 @@
 package net.mangdev.mangdrive.ui.components
 
+import net.mangdev.mangdrive.ui.theme.MangMotion
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -85,7 +87,7 @@ fun WavyProgress(
 ) {
     val animated by animateFloatAsState(
         targetValue = progress.coerceIn(0f, 1f),
-        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+        animationSpec = MangMotion.defaultSpatialSpec(),
         label = "wavyProgress",
     )
     Canvas(modifier = modifier) {
