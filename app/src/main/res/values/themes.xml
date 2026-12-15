@@ -1,0 +1,8 @@
+<resources>
+    <!-- Splash/startup window only; all real theming is Compose MaterialTheme. -->
+    <style name="Theme.MangDrive" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#EFF2E4</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
