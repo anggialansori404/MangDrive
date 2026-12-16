@@ -432,6 +432,8 @@ private val EN_EXTRA = mapOf(
         "Unggahan dan unduhan MangDrive" to "MangDrive uploads and downloads",
         "Mengunggah ke MangDrive" to "Uploading to MangDrive",
         "Mengunduh dari MangDrive" to "Downloading from MangDrive",
+        "Mengantre · " to "Queued · ",
+        "Sedang berjalan" to "In progress",
         "Unggahan dan berkas yang disimpan dari Telegram akan tercatat di sini." to
             "Uploads and files saved from Telegram will be recorded here.",
         "Anda akan keluar dari chat" to "You will leave the chat",
@@ -704,6 +706,8 @@ fun tr(message: String): String {
         "Unggahan dan unduhan MangDrive" to "MangDrive uploads and downloads",
         "Mengunggah ke MangDrive" to "Uploading to MangDrive",
         "Mengunduh dari MangDrive" to "Downloading from MangDrive",
+        "Mengantre · " to "Queued · ",
+        "Sedang berjalan" to "In progress",
         "Unggahan dan berkas yang disimpan dari Telegram akan tercatat di sini." to
             "Uploads and files saved from Telegram will be recorded here.",
         "Anda akan keluar dari chat" to "You will leave the chat",

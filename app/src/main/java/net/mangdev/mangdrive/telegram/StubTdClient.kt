@@ -99,6 +99,7 @@ class StubTdClient : TdClient {
 
     override suspend fun leaveFolder(chatId: Long): String = NOT_CONNECTED_MESSAGE
 
+    override fun queueDownloads(files: List<net.mangdev.mangdrive.data.DriveFile>) = Unit
     override suspend fun cancelTransfer(fileId: Int) = Unit
     override suspend fun setTransferPaused(fileId: Int, paused: Boolean) = Unit
 
