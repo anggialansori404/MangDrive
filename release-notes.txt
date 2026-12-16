@@ -1,2 +1,3 @@
-• Fix pause/cancel transfer
-• Antrean bulk download tampil semua di Transfers
+• Fix PiP menampilkan video (kontrol disembunyikan)
+• Baris kecepatan bisa digeser
+• Unduhan masuk folder asal yang benar
