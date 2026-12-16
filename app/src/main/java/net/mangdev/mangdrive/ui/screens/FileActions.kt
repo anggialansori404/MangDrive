@@ -236,7 +236,7 @@ suspend fun downloadFolderAsZip(
     folder: net.mangdev.mangdrive.data.DriveFolder,
 ): String {
     val files = mutableListOf<DriveFile>()
-    var cursor: Long? = null
+    var cursor: String? = null
     do {
         val page = tdClient.loadFilesPage(folder.chatId, "", cursor)
         files += page.files
