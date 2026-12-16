@@ -124,6 +124,13 @@ fun BerkasScreen(
             (query.isBlank() || it.name.contains(query, ignoreCase = true))
     }
     val totalFiles = folders.sumOf { maxOf(it.fileCount, 0) }
+    var folderPageSize by remember { mutableStateOf(20) }
+    var folderPage by remember { mutableStateOf(0) }
+    val folderPageCount = if (folderPageSize <= 0) 1
+        else maxOf(1, (visible.size + folderPageSize - 1) / folderPageSize)
+    val safeFolderPage = folderPage.coerceIn(0, folderPageCount - 1)
+    val pagedFolders = if (folderPageSize <= 0) visible
+        else visible.drop(safeFolderPage * folderPageSize).take(folderPageSize)
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -145,7 +152,7 @@ fun BerkasScreen(
                 )
             }
         }
-        item { ContainedSearchBar(query) { query = it } }
+        item { ContainedSearchBar(query) { query = it; folderPage = 0 } }
         item {
             StorageSummaryCard(
                 summary = if (demoMode) SampleData.storageSummary
@@ -162,6 +169,37 @@ fun BerkasScreen(
                         Text(net.mangdev.mangdrive.ui.components.t(if (showHidden) "Sembunyikan lagi" else "Tampilkan tersembunyi"))
                     }
                 }
+            }
+        }
+        item {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(
+                    net.mangdev.mangdrive.ui.components.t("Tampilkan"),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                listOf(10, 20, 50, 0).forEach { size ->
+                    FilterChip(
+                        if (size == 0) "Semua" else size.toString(),
+                        folderPageSize == size,
+                    ) { folderPageSize = size; folderPage = 0 }
+                }
+                Spacer(Modifier.weight(1f))
+                TextButton(
+                    enabled = safeFolderPage > 0,
+                    onClick = { folderPage = safeFolderPage - 1 },
+                ) { Text("‹") }
+                Text(
+                    "${safeFolderPage + 1}/$folderPageCount",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                TextButton(
+                    enabled = safeFolderPage < folderPageCount - 1,
+                    onClick = { folderPage = safeFolderPage + 1 },
+                ) { Text("›") }
             }
         }
         if (loading) {
@@ -186,7 +224,7 @@ fun BerkasScreen(
                 )
             }
         }
-        items(visible, key = { it.chatId }) { folder ->
+        items(pagedFolders, key = { it.chatId }) { folder ->
             FolderRow(
                 folder = folder,
                 tdClient = tdClient,
@@ -483,14 +521,6 @@ fun FolderScreen(
         }
     }
 
-    var pageSize by remember { mutableStateOf(20) }
-    var pageIndex by remember { mutableStateOf(0) }
-    val pageCount = if (pageSize <= 0) 1
-        else maxOf(1, (visible.size + pageSize - 1) / pageSize)
-    val safePage = pageIndex.coerceIn(0, pageCount - 1)
-    val paged = if (pageSize <= 0) visible
-        else visible.drop(safePage * pageSize).take(pageSize)
-
     Column(modifier = modifier.fillMaxSize().padding(top = 14.dp)) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp),
@@ -598,7 +628,7 @@ fun FolderScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             listOf("Semua", "Foto", "Video", "Dokumen", "Audio").forEach { label ->
-                FilterChip(label, label == filter) { filter = label; pageIndex = 0 }
+                FilterChip(label, label == filter) { filter = label }
             }
         }
         Row(
@@ -623,36 +653,6 @@ fun FolderScreen(
                 }
             }
         }
-        Row(
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 2.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Text(
-                net.mangdev.mangdrive.ui.components.t("Tampilkan"),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            listOf(10, 20, 50, 0).forEach { size ->
-                FilterChip(
-                    if (size == 0) "Semua" else size.toString(),
-                    pageSize == size,
-                ) { pageSize = size; pageIndex = 0 }
-            }
-            Spacer(Modifier.weight(1f))
-            TextButton(
-                enabled = safePage > 0,
-                onClick = { pageIndex = safePage - 1 },
-            ) { Text("‹") }
-            Text(
-                "${safePage + 1}/$pageCount",
-                style = MaterialTheme.typography.bodySmall,
-            )
-            TextButton(
-                enabled = safePage < pageCount - 1,
-                onClick = { pageIndex = safePage + 1 },
-            ) { Text("›") }
-        }
         if (loading) {
             Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
         } else if (visible.isEmpty()) {
@@ -675,7 +675,7 @@ fun FolderScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
-                items(paged, key = { it.id }) { file ->
+                items(visible, key = { it.id }) { file ->
                     FileGridCell(
                         file, tdClient, selected = file.id in selectedIds,
                         onClick = {
@@ -722,7 +722,7 @@ fun FolderScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
-                items(paged, key = { it.id }) { file ->
+                items(visible, key = { it.id }) { file ->
                     FileListRow(
                         file, tdClient, selected = file.id in selectedIds,
                         onClick = {
