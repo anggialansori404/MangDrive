@@ -149,7 +149,7 @@ fun BerkasScreen(
         item {
             StorageSummaryCard(
                 summary = if (demoMode) SampleData.storageSummary
-                else "${folders.size} folder · tanpa batas total",
+                else "${folders.size} folder · " + net.mangdev.mangdrive.ui.components.t("tanpa batas total"),
                 filesLabel = if (demoMode) "$totalFiles berkas" else "Telegram",
                 foldersLabel = "${folders.size} folder",
             )
@@ -307,7 +307,7 @@ private fun FolderRow(
             Column(Modifier.weight(1f)) {
                 Text(folder.name, style = MaterialTheme.typography.titleSmall)
                 Text(
-                    folder.subtitle + if (isHidden) " · tersembunyi" else "",
+                    net.mangdev.mangdrive.ui.components.t(folder.subtitle) + if (isHidden) " · " + net.mangdev.mangdrive.ui.components.t("tersembunyi") else "",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

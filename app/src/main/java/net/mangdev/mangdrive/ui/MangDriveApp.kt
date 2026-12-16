@@ -508,8 +508,9 @@ private fun UploadSheet(
             Text(net.mangdev.mangdrive.ui.components.t("Unggah ke MangDrive"), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(6.dp))
             Text(
-                "Berkas tersimpan sebagai pesan Telegram di chat tujuan, " +
-                    "maks 2 GB per berkas.",
+                net.mangdev.mangdrive.ui.components.t(
+                    "Berkas tersimpan sebagai pesan Telegram di chat tujuan, maks 2 GB per berkas."
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

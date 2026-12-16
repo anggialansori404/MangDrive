@@ -123,9 +123,9 @@ fun LainnyaScreen(
                     )
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(if (demoMode) "Mode demo" else "Terhubung ke Telegram", style = MaterialTheme.typography.titleMedium)
+                        Text(net.mangdev.mangdrive.ui.components.t(if (demoMode) "Mode demo" else "Terhubung ke Telegram"), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            if (demoMode) "Belum terhubung ke Telegram" else "Sesi aktif di perangkat ini",
+                            net.mangdev.mangdrive.ui.components.t(if (demoMode) "Belum terhubung ke Telegram" else "Sesi aktif di perangkat ini"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
