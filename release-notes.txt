@@ -1,2 +1,1 @@
-• History bilingual tuntas
-• Unduh folder sebagai ZIP (menu folder)
+• Release signing via CI secrets (siap release build)
