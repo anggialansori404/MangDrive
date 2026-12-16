@@ -425,7 +425,24 @@ private val EN_EXTRA = mapOf(
     "Memproses…" to "Processing…", "Menunggu" to "Waiting",
     "Kembali" to "Back", "Opsi folder" to "Folder options",
     "ID pesan Telegram" to "Telegram message ID",
-    "Cari" to "Search", "Transfer" to "Transfers",
+    "Cari" to "Search",  "Transfer" to "Transfers",
+    "tanpa batas" to "unlimited",
+    "tanpa batas total" to "unlimited total",
+    "Pesan tersimpan · folder utama" to "Saved Messages · main folder",
+    "Grup" to "Group", "Channel" to "Channel",
+    "aktif" to "active", "selesai" to "done",
+    "Terhubung ke Telegram" to "Connected to Telegram",
+    "Sesi aktif di perangkat ini" to "Active session on this device",
+    "Tema, skema warna, gaya navbar" to "Theme, color scheme, navbar style",
+    "Sesi, folder channel, keluar" to "Session, channel folders, log out",
+    "Hasil simpan dari Telegram & unggahan" to "Saved from Telegram & uploads",
+    "Untuk unggah terenkripsi (.mangenc)" to "For encrypted uploads (.mangenc)",
+    "Tandai berkas dengan hati supaya cepat ditemukan di sini. Mang menunggu." to
+        "Heart a file to find it here quickly. Mang is waiting.",
+    "Unduh dari URL lalu simpan" to "Download from a URL and save",
+    "Berkas tersimpan sebagai pesan Telegram di chat tujuan, maks 2 GB per berkas." to
+        "Files are stored as Telegram messages in the destination chat, max 2 GB per file.",
+    "16 berkas" to "16 files",
     "Salin" to "Copy", "Detail" to "Details",
     "Ukuran" to "Size", "Tanggal" to "Date", "Jenis" to "Type",
     "Lokasi" to "Location", "Sumber" to "Source",
@@ -443,10 +460,94 @@ private val EN_EXTRA = mapOf(
     "Memproses…" to "Processing…", "Menunggu" to "Waiting",
     "Kembali" to "Back", "Opsi folder" to "Folder options",
     "ID pesan Telegram" to "Telegram message ID",
-    "Cari" to "Search", "Transfer" to "Transfers", "berkas" to "files", "dipilih" to "selected",
+    "Cari" to "Search",  "Transfer" to "Transfers",
+    "tanpa batas" to "unlimited",
+    "tanpa batas total" to "unlimited total",
+    "Pesan tersimpan · folder utama" to "Saved Messages · main folder",
+    "Grup" to "Group", "Channel" to "Channel",
+    "aktif" to "active", "selesai" to "done",
+    "Terhubung ke Telegram" to "Connected to Telegram",
+    "Sesi aktif di perangkat ini" to "Active session on this device",
+    "Tema, skema warna, gaya navbar" to "Theme, color scheme, navbar style",
+    "Sesi, folder channel, keluar" to "Session, channel folders, log out",
+    "Hasil simpan dari Telegram & unggahan" to "Saved from Telegram & uploads",
+    "Untuk unggah terenkripsi (.mangenc)" to "For encrypted uploads (.mangenc)",
+    "Tandai berkas dengan hati supaya cepat ditemukan di sini. Mang menunggu." to
+        "Heart a file to find it here quickly. Mang is waiting.",
+    "Unduh dari URL lalu simpan" to "Download from a URL and save",
+    "Berkas tersimpan sebagai pesan Telegram di chat tujuan, maks 2 GB per berkas." to
+        "Files are stored as Telegram messages in the destination chat, max 2 GB per file.",
+    "16 berkas" to "16 files", "berkas" to "files", "dipilih" to "selected",
 )
 
 /** Dictionary lookup: Indonesian source string -> English when needed. */
 @androidx.compose.runtime.Composable
 fun t(id: String): String =
-    if (LocalLanguage.current == "en") EN_STRINGS[id] ?: EN_EXTRA[id] ?: id else id
+    if (LocalLanguage.current == "en") EN_STRINGS[id] ?: EN_EXTRA[id] ?: tr(id) else id
+
+object Lang { @Volatile var current: String = "id" }
+
+/** Non-composable translation for toasts/notifications. */
+fun tr(message: String): String {
+    if (Lang.current != "en") return message
+    EN_STRINGS[message]?.let { return it }
+    EN_EXTRA[message]?.let { return it }
+    var out = message
+    val swaps = listOf(
+        "berkas dihapus" to "files deleted", " berkas" to " files",
+        " aktif" to " active", " selesai" to " done",
+        "tersembunyi" to "hidden",
+        "berkas dipindah ke" to "files moved to",
+        "berkas tersimpan di Download" to "files saved to Download",
+        "berkas selesai" to "files done",
+        "dari" to "of",
+        "Dipindah ke" to "Moved to",
+        "Disalin ke" to "Copied to",
+        "Gagal mengunduh" to "Failed to download",
+        "Gagal menghapus berkas" to "Failed to delete file",
+        "Gagal menyimpan:" to "Failed to save:",
+        "Gagal ekstrak:" to "Failed to extract:",
+        "Gagal membaca" to "Failed to read",
+        "Diekstrak ke" to "Extracted to",
+        "Mode demo." to "Demo mode.",
+        "Mode demo:" to "Demo mode:",
+        "unduhan asli setelah login." to "real downloads after login.",
+        "Tersimpan di" to "Saved to",
+        "tersimpan di" to "saved to",
+        "Unggahan selesai" to "Upload complete",
+        "Unduhan selesai" to "Download complete",
+        "Sinkron selesai" to "Sync complete",
+        "berkas baru" to "new files",
+        "sudah sama" to "already identical",
+        "tidak ditimpa" to "not overwritten",
+        "Konflik:" to "Conflicts:",
+        "Lewati:" to "Skipped:",
+        "Unggah:" to "Upload:",
+        "Nama diganti, muat ulang folder" to "Renamed, reload the folder",
+        "Nama folder diganti" to "Folder renamed",
+        "Folder dibuat" to "Folder created",
+        "Kata sandi disimpan" to "Passphrase saved",
+        "Proxy disimpan" to "Proxy saved",
+        "Proxy dimatikan" to "Proxy disabled",
+        "Sudah versi terbaru" to "Already on the latest version",
+        "Pembaruan tersedia:" to "Update available:",
+        "Gagal memeriksa pembaruan" to "Failed to check for updates",
+        "Izinkan instalasi dari MangDrive dulu" to
+            "Allow installs from MangDrive first",
+        "Berkas tidak ditemukan" to "File not found",
+        "Bagian berkas tidak ditemukan" to "File parts not found",
+        "Folder tujuan tidak ditemukan" to "Destination folder not found",
+        "Atur kata sandi enkripsi di Lainnya dulu" to
+            "Set the encryption passphrase in More first",
+        "Kata sandi salah atau berkas rusak" to
+            "Wrong passphrase or corrupted file",
+        "Hasil unduhan dihapus" to "Downloaded file deleted",
+        "Riwayat dibersihkan" to "History cleared",
+        "Cache dibersihkan" to "Cache cleared",
+        "Favorit diperbarui" to "Favorites updated",
+        "Berkas dihapus" to "File deleted",
+        "Folder dihapus" to "Folder deleted",
+    )
+    for ((id, en) in swaps) out = out.replace(id, en)
+    return out
+}

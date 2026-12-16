@@ -149,7 +149,7 @@ fun BerkasScreen(
         item {
             StorageSummaryCard(
                 summary = if (demoMode) SampleData.storageSummary
-                else "${folders.size} folder · tanpa batas total",
+                else "${folders.size} folder · " + net.mangdev.mangdrive.ui.components.t("tanpa batas total"),
                 filesLabel = if (demoMode) "$totalFiles berkas" else "Telegram",
                 foldersLabel = "${folders.size} folder",
             )
@@ -307,7 +307,7 @@ private fun FolderRow(
             Column(Modifier.weight(1f)) {
                 Text(folder.name, style = MaterialTheme.typography.titleSmall)
                 Text(
-                    folder.subtitle + if (isHidden) " · tersembunyi" else "",
+                    net.mangdev.mangdrive.ui.components.t(folder.subtitle) + if (isHidden) " · " + net.mangdev.mangdrive.ui.components.t("tersembunyi") else "",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -370,13 +370,13 @@ private fun FolderRow(
                 TextButton(onClick = {
                     deleteOpen = false
                     if (demoMode) {
-                        Toast.makeText(context, "Mode demo.", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, net.mangdev.mangdrive.ui.components.tr("Mode demo."), Toast.LENGTH_LONG).show()
                         return@TextButton
                     }
                     scope.launch {
                         val error = tdClient.leaveFolder(folder.chatId)
                         Toast.makeText(
-                            context, error ?: "Folder dihapus", Toast.LENGTH_LONG,
+                            context, net.mangdev.mangdrive.ui.components.tr(error ?: "Folder dihapus"), Toast.LENGTH_LONG,
                         ).show()
                         if (error == null) onChanged()
                     }
@@ -402,13 +402,13 @@ private fun FolderRow(
                 TextButton(onClick = {
                     renameOpen = false
                     if (demoMode) {
-                        Toast.makeText(context, "Mode demo.", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, net.mangdev.mangdrive.ui.components.tr("Mode demo."), Toast.LENGTH_LONG).show()
                         return@TextButton
                     }
                     scope.launch {
                         val error = tdClient.renameFolder(folder.chatId, name.trim())
                         Toast.makeText(
-                            context, error ?: "Nama folder diganti", Toast.LENGTH_LONG,
+                            context, net.mangdev.mangdrive.ui.components.tr(error ?: "Nama folder diganti"), Toast.LENGTH_LONG,
                         ).show()
                         if (error == null) onChanged()
                     }
@@ -533,13 +533,13 @@ fun FolderScreen(
                 BulkIcon(Icons.Filled.Favorite, "Favoritkan") {
                     scope.launch {
                         selectedFiles.forEach { settingsRepository.toggleFavorite(it) }
-                        Toast.makeText(context, "Favorit diperbarui", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, net.mangdev.mangdrive.ui.components.tr("Favorit diperbarui"), Toast.LENGTH_LONG).show()
                         selectedIds = emptySet()
                     }
                 }
                 BulkIcon(Icons.Filled.Download, "Unduh") {
                     if (demoMode) {
-                        Toast.makeText(context, "Mode demo.", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, net.mangdev.mangdrive.ui.components.tr("Mode demo."), Toast.LENGTH_LONG).show()
                     } else scope.launch {
                         val targets = selectedFiles.toList()
                         downloadProgress = 0 to targets.size
@@ -561,7 +561,7 @@ fun FolderScreen(
                         val ok = results.count { it.startsWith("Tersimpan") }
                         Toast.makeText(
                             context,
-                            "$ok dari ${targets.size} berkas tersimpan di Download",
+                            net.mangdev.mangdrive.ui.components.tr("$ok dari ${targets.size} berkas tersimpan di Download"),
                             Toast.LENGTH_LONG,
                         ).show()
                         selectedIds = emptySet()
@@ -572,12 +572,12 @@ fun FolderScreen(
                 }
                 BulkIcon(Icons.Filled.Delete, "Hapus") {
                     if (demoMode) {
-                        Toast.makeText(context, "Mode demo.", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, net.mangdev.mangdrive.ui.components.tr("Mode demo."), Toast.LENGTH_LONG).show()
                     } else scope.launch {
                         var deleted = 0
                         selectedFiles.forEach { if (tdClient.deleteFile(it)) deleted++ }
                         Toast.makeText(
-                            context, "$deleted berkas dihapus", Toast.LENGTH_LONG,
+                            context, net.mangdev.mangdrive.ui.components.tr("$deleted berkas dihapus"), Toast.LENGTH_LONG,
                         ).show()
                         selectedIds = emptySet()
                         refreshKey++
@@ -814,7 +814,7 @@ fun FolderScreen(
                                     }
                                 }
                                 Toast.makeText(
-                                    context, "$moved berkas dipindah ke ${target.name}",
+                                    context, net.mangdev.mangdrive.ui.components.tr("$moved berkas dipindah ke ${target.name}"),
                                     Toast.LENGTH_LONG,
                                 ).show()
                                 selectedIds = emptySet()
@@ -1053,7 +1053,7 @@ fun FileDetailSheet(
     val isFavorite = favorites.any { it.chatId == file.chatId && it.messageId == file.messageId }
 
     fun toast(message: String) =
-        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+        Toast.makeText(context, net.mangdev.mangdrive.ui.components.tr(message), Toast.LENGTH_LONG).show()
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,

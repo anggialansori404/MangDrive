@@ -1,2 +1,1 @@
-• Bilingual menyeluruh: subtitle, empty state, dan menu ikut bahasa
-• README: screenshot menggantikan video
+• Bilingual total: toast & notifikasi ikut bahasa
