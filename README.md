@@ -5,7 +5,7 @@ Saved Messages is your home folder, and Telegram channels/groups you pick
 become folders — browse, upload, download, preview, and organize files
 from your phone with a Material 3 Expressive interface.
 
-> Status: **v0.24.0** (2026-12-16). Real TDLib login, full drive
+> Status: **v0.25.0** (2026-12-16). Real TDLib login, full drive
 > features, OTA self-update from GitHub releases. TDLib via the pinned
 > `dev.g000sha256:tdl-coroutines` artifact behind an internal seam.
 

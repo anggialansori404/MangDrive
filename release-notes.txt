@@ -1,1 +1,2 @@
-• Bilingual diperdalam: seluruh label UI ikut bahasa Inggris
+• Bilingual menyeluruh: subtitle, empty state, dan menu ikut bahasa
+• README: screenshot menggantikan video
