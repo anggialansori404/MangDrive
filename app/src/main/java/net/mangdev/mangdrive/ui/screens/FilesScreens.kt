@@ -648,7 +648,7 @@ fun FolderScreen(
                     scope.launch { settingsRepository.setSortMode(label) }
                 }) {
                     Text(
-                        label,
+                        net.mangdev.mangdrive.ui.components.t(label),
                         fontWeight = if (sort == label) FontWeight.Bold else FontWeight.Normal,
                     )
                 }
@@ -1286,7 +1286,7 @@ private fun SheetAction(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                label, style = MaterialTheme.typography.labelMedium,
+                net.mangdev.mangdrive.ui.components.t(label), style = MaterialTheme.typography.labelMedium,
                 color = if (primary) MaterialTheme.colorScheme.onPrimary
                 else MaterialTheme.colorScheme.onSecondaryContainer,
                 maxLines = 1, softWrap = false,
@@ -1302,7 +1302,7 @@ private fun DetailRow(label: String, value: String) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            label, style = MaterialTheme.typography.bodyMedium,
+            net.mangdev.mangdrive.ui.components.t(label), style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
