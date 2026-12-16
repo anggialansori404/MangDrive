@@ -295,7 +295,7 @@ fun MangDriveApp(settingsRepository: SettingsRepository, tdClient: TdClient) {
         otaInfo?.let { info ->
             androidx.compose.material3.AlertDialog(
                 onDismissRequest = { otaInfo = null },
-                title = { Text("Pembaruan tersedia") },
+                title = { Text(net.mangdev.mangdrive.ui.components.t("Pembaruan tersedia")) },
                 text = {
                     Column {
                         Text(
@@ -306,7 +306,7 @@ fun MangDriveApp(settingsRepository: SettingsRepository, tdClient: TdClient) {
                         if (info.notes.isNotBlank()) {
                             Spacer(Modifier.height(12.dp))
                             Text(
-                                "Perubahan:",
+                                net.mangdev.mangdrive.ui.components.t("Perubahan:"),
                                 style = MaterialTheme.typography.labelLarge,
                             )
                             Spacer(Modifier.height(4.dp))
@@ -352,7 +352,7 @@ fun MangDriveApp(settingsRepository: SettingsRepository, tdClient: TdClient) {
                     ) { Text(if (otaBusy) "Mengunduh…" else "Unduh & pasang") }
                 },
                 dismissButton = {
-                    TextButton(onClick = { otaInfo = null }) { Text("Nanti") }
+                    TextButton(onClick = { otaInfo = null }) { Text(net.mangdev.mangdrive.ui.components.t("Nanti")) }
                 },
             )
         }
@@ -515,7 +515,7 @@ private fun UploadSheet(
             )
             Spacer(Modifier.height(14.dp))
             Text(
-                "Simpan ke", style = MaterialTheme.typography.labelLarge,
+                net.mangdev.mangdrive.ui.components.t("Simpan ke"), style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(8.dp))
@@ -557,13 +557,13 @@ private fun UploadSheet(
                 }
                 androidx.compose.material3.AlertDialog(
                     onDismissRequest = { showTargetPicker = false },
-                    title = { Text("Simpan ke") },
+                    title = { Text(net.mangdev.mangdrive.ui.components.t("Simpan ke")) },
                     text = {
                         Column {
                             androidx.compose.material3.OutlinedTextField(
                                 value = targetQuery,
                                 onValueChange = { targetQuery = it },
-                                label = { Text("Cari folder/chat") },
+                                label = { Text(net.mangdev.mangdrive.ui.components.t("Cari folder/chat")) },
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth(),
                             )
@@ -614,7 +614,7 @@ private fun UploadSheet(
                                 if (options.isEmpty()) {
                                     item {
                                         Text(
-                                            "Tidak ada folder cocok.",
+                                            net.mangdev.mangdrive.ui.components.t("Tidak ada folder cocok."),
                                             color = MaterialTheme.colorScheme
                                                 .onSurfaceVariant,
                                             modifier = Modifier.padding(vertical = 12.dp),
@@ -627,7 +627,7 @@ private fun UploadSheet(
                     confirmButton = {},
                     dismissButton = {
                         TextButton(onClick = { showTargetPicker = false }) {
-                            Text("Batal")
+                            Text(net.mangdev.mangdrive.ui.components.t("Batal"))
                         }
                     },
                 )
@@ -636,11 +636,11 @@ private fun UploadSheet(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        "Enkripsi unggahan",
+                        net.mangdev.mangdrive.ui.components.t("Enkripsi unggahan"),
                         style = MaterialTheme.typography.titleSmall,
                     )
                     Text(
-                        "AES-256-GCM, tersimpan sebagai .mangenc",
+                        net.mangdev.mangdrive.ui.components.t("AES-256-GCM, tersimpan sebagai .mangenc"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -670,18 +670,18 @@ private fun UploadSheet(
         var name by remember { mutableStateOf("") }
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { showNewFolder = false },
-            title = { Text("Folder baru") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Folder baru")) },
             text = {
                 Column {
                     Text(
-                        "Folder adalah channel privat baru di akun Telegram kamu.",
+                        net.mangdev.mangdrive.ui.components.t("Folder adalah channel privat baru di akun Telegram kamu."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(12.dp))
                     androidx.compose.material3.OutlinedTextField(
                         value = name, onValueChange = { name = it },
-                        label = { Text("Nama folder") }, singleLine = true,
+                        label = { Text(net.mangdev.mangdrive.ui.components.t("Nama folder")) }, singleLine = true,
                     )
                 }
             },
@@ -695,11 +695,11 @@ private fun UploadSheet(
                         toast(tdClient.createFolder(name.trim())
                             ?: "Folder \"${name.trim()}\" dibuat")
                     }
-                }) { Text("Buat") }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Buat")) }
             },
             dismissButton = {
                 androidx.compose.material3.TextButton(onClick = { showNewFolder = false }) {
-                    Text("Batal")
+                    Text(net.mangdev.mangdrive.ui.components.t("Batal"))
                 }
             },
         )
@@ -709,11 +709,11 @@ private fun UploadSheet(
         var url by remember { mutableStateOf("") }
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { showFromLink = false },
-            title = { Text("Unggah dari tautan") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Unggah dari tautan")) },
             text = {
                 androidx.compose.material3.OutlinedTextField(
                     value = url, onValueChange = { url = it },
-                    label = { Text("URL berkas") }, singleLine = true,
+                    label = { Text(net.mangdev.mangdrive.ui.components.t("URL berkas")) }, singleLine = true,
                 )
             },
             confirmButton = {
@@ -751,11 +751,11 @@ private fun UploadSheet(
                             toast(error ?: "Mengunggah ${downloaded.name}… lihat tab Transfer")
                         }
                     }
-                }) { Text("Unggah") }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Unggah")) }
             },
             dismissButton = {
                 androidx.compose.material3.TextButton(onClick = { showFromLink = false }) {
-                    Text("Batal")
+                    Text(net.mangdev.mangdrive.ui.components.t("Batal"))
                 }
             },
         )
@@ -826,7 +826,7 @@ private fun UploadOption(
         ScallopIcon(icon, size = 52.dp)
         Spacer(Modifier.width(16.dp))
         Column {
-            Text(title, style = MaterialTheme.typography.titleSmall)
+            Text(net.mangdev.mangdrive.ui.components.t(title), style = MaterialTheme.typography.titleSmall)
             Text(
                 subtitle, style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

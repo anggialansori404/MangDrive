@@ -206,7 +206,7 @@ private fun WavyNavBar(
                 }
             }
             Text(
-                "Unggah",
+                net.mangdev.mangdrive.ui.components.t("Unggah"),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.offset(y = (-4).dp),

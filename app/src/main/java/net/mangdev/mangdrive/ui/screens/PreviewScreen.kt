@@ -153,7 +153,7 @@ fun PreviewScreen(
                     }) {
                         Icon(Icons.Filled.Download, contentDescription = null)
                         Spacer(Modifier.size(8.dp))
-                        Text("Unduh & pratinjau")
+                        Text(net.mangdev.mangdrive.ui.components.t("Unduh & pratinjau"))
                     }
                     Spacer(Modifier.height(8.dp))
                     TextButton(onClick = {
@@ -164,7 +164,7 @@ fun PreviewScreen(
                                 Toast.LENGTH_LONG,
                             ).show()
                         }
-                    }) { Text("Unduh ke folder Download saja") }
+                    }) { Text(net.mangdev.mangdrive.ui.components.t("Unduh ke folder Download saja")) }
                 }
                 localPath == null && !failed -> Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -319,7 +319,7 @@ private fun PdfPreview(local: File) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             TextButton(onClick = { if (page > 0) page-- }, enabled = page > 0) {
-                Text("Sebelumnya")
+                Text(net.mangdev.mangdrive.ui.components.t("Sebelumnya"))
             }
             Text(
                 "Halaman ${page + 1} dari ${maxOf(pageCount, 1)}",
@@ -328,7 +328,7 @@ private fun PdfPreview(local: File) {
             TextButton(
                 onClick = { if (page < pageCount - 1) page++ },
                 enabled = page < pageCount - 1,
-            ) { Text("Berikutnya") }
+            ) { Text(net.mangdev.mangdrive.ui.components.t("Berikutnya")) }
         }
     }
 }
@@ -445,7 +445,7 @@ private fun ZipPreview(file: DriveFile, local: File) {
                 }
             },
             modifier = Modifier.fillMaxWidth(),
-        ) { Text("Ekstrak ke Download") }
+        ) { Text(net.mangdev.mangdrive.ui.components.t("Ekstrak ke Download")) }
     }
 }
 
@@ -537,7 +537,7 @@ private fun ExoVideoPreview(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                "Kecepatan", style = MaterialTheme.typography.labelLarge,
+                net.mangdev.mangdrive.ui.components.t("Kecepatan"), style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             androidx.compose.material3.TextButton(onClick = {
@@ -549,7 +549,7 @@ private fun ExoVideoPreview(
                             .build(),
                     )
                 }
-            }) { Text("PiP") }
+            }) { Text(net.mangdev.mangdrive.ui.components.t("PiP")) }
             listOf(0.5f, 1f, 1.5f, 2f).forEach { value ->
                 androidx.compose.material3.FilterChip(
                     selected = speed == value,

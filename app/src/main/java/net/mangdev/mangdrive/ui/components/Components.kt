@@ -240,7 +240,7 @@ fun WavyProgress(
 @Composable
 fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
-        text,
+        t(text),
         style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.onSurface,
@@ -296,3 +296,69 @@ fun ProfileAvatar(
         }
     }
 }
+
+private val EN_STRINGS = mapOf(
+    "Aktifkan" to "Enable", "Batal" to "Cancel", "Berikutnya" to "Next",
+    "Bersihkan" to "Clear", "Bersihkan cache" to "Clear cache",
+    "Buat" to "Create", "Cari folder/chat" to "Search folders/chats",
+    "Ekstrak ke Download" to "Extract to Download",
+    "Folder baru" to "New folder", "Ganti nama" to "Rename",
+    "Ganti nama berkas" to "Rename file",
+    "Ganti nama folder" to "Rename folder", "Hapus" to "Delete",
+    "Hapus berkas?" to "Delete file?",
+    "Hapus folder (keluar chat)" to "Delete folder (leave chat)",
+    "Hapus folder?" to "Delete folder?",
+    "Hapus hasil unduhan?" to "Delete downloaded file?",
+    "Hapus mapping?" to "Delete mapping?",
+    "Hapus remote: tidak (unggah saja)" to "Remote delete: no (upload only)",
+    "Jalankan" to "Run", "Jelajahi berkas" to "Browse files",
+    "Kata sandi" to "Passphrase",
+    "Kata sandi enkripsi" to "Encryption passphrase",
+    "Keluar" to "Log out", "Keluar?" to "Log out?",
+    "Lihat demo tampilan (data contoh)" to "View demo (sample data)",
+    "Masuk dengan kode QR" to "Log in with QR code",
+    "Matikan" to "Disable", "Memuat folder…" to "Loading folders…",
+    "Mengunduh" to "Downloading", "Mengunduh berkas" to "Downloading files",
+    "Mengunduh pembaruan" to "Downloading update",
+    "Nama baru" to "New name", "Nama folder" to "Folder name",
+    "Nanti" to "Later", "Pembaruan tersedia" to "Update available",
+    "Penyimpanan & cache" to "Storage & cache",
+    "Preview rencana" to "Plan preview", "Proxy Telegram" to "Telegram proxy",
+    "Sebelumnya" to "Previous", "Sembunyikan" to "Hide",
+    "Simpan" to "Save", "Simpan ke" to "Save to",
+    "Sinkronkan" to "Sync now", "Tambah mapping" to "Add mapping",
+    "Tutup" to "Close", "URL berkas" to "File URL",
+    "Unduh" to "Download", "Unduh & pratinjau" to "Download & preview",
+    "Unduh ke folder Download saja" to "Save to Download only",
+    "Unggah" to "Upload", "Unggah dari tautan" to "Upload from link",
+    "Berkas" to "Files", "Favorit" to "Favorites", "Lainnya" to "More",
+    "Semua" to "All", "Foto" to "Photos", "Dokumen" to "Documents",
+    "Terbaru" to "Newest", "Terbesar" to "Largest", "Nama" to "Name",
+    "Tampilan" to "Appearance", "Riwayat" to "History",
+    "Tema aplikasi" to "App theme", "Sistem" to "System",
+    "Terang" to "Light", "Gelap" to "Dark",
+    "Skema warna" to "Color scheme", "Gaya navbar" to "Navbar style",
+    "Bentuk ikon" to "Icon shape", "Bahasa" to "Language",
+    "Sinkron Folder" to "Folder Sync",
+    "Akun Telegram" to "Telegram account",
+    "Periksa pembaruan" to "Check for updates",
+    "Tentang MangDrive" to "About MangDrive",
+    "Belum ada riwayat" to "No history yet",
+    "Belum ada mapping" to "No mappings yet",
+    "Belum ada favorit" to "No favorites yet",
+    "Enkripsi unggahan" to "Encrypt uploads",
+    "Unggah ke MangDrive" to "Upload to MangDrive",
+    "Dari tautan" to "From link", "Foto & video" to "Photos & videos",
+    "Kecepatan" to "Speed", "Muat lebih banyak" to "Load more",
+    "Cari berkas atau folder…" to "Search files or folders…",
+    "Folder" to "Folders", "Pesan Tersimpan" to "Saved Messages",
+    "Wi-Fi saja" to "Wi-Fi only", "Perubahan:" to "Changes:",
+    "Selesai" to "Done", "Aktif" to "Active", "Antrean" to "Queued",
+    "Favoritkan" to "Favorite", "Bagikan" to "Share",
+    "Pindah" to "Move", "Lihat" to "View", "Batal pilih" to "Clear selection",
+)
+
+/** Dictionary lookup: Indonesian source string -> English when needed. */
+@androidx.compose.runtime.Composable
+fun t(id: String): String =
+    if (LocalLanguage.current == "en") EN_STRINGS[id] ?: id else id

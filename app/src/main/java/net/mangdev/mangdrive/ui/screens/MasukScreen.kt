@@ -97,7 +97,7 @@ fun MasukScreen(
         Spacer(Modifier.height(18.dp))
         Text("MangDrive", style = MaterialTheme.typography.headlineLarge)
         Text(
-            "Drive pribadi dari akun Telegram kamu",
+            net.mangdev.mangdrive.ui.components.t("Drive pribadi dari akun Telegram kamu"),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -198,7 +198,7 @@ fun MasukScreen(
                                     databaseDirectory = File(context.filesDir, "tdlib").absolutePath,
                                     deviceModel = Build.MODEL ?: "Android",
                                     systemVersion = "Android ${Build.VERSION.RELEASE}",
-                                    appVersion = "0.23.0",
+                                    appVersion = "0.24.0",
                                 )
                             )
                             if (tdClient.authState.value == AuthState.WaitPhoneNumber) {
@@ -223,16 +223,16 @@ fun MasukScreen(
                                 databaseDirectory = File(context.filesDir, "tdlib").absolutePath,
                                 deviceModel = Build.MODEL ?: "Android",
                                 systemVersion = "Android ${Build.VERSION.RELEASE}",
-                                appVersion = "0.23.0",
+                                appVersion = "0.24.0",
                             )
                         )
                         tdClient.requestQrLogin()
                         busy = false
                     }
-                }) { Text("Masuk dengan kode QR") }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Masuk dengan kode QR")) }
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Kode dikirim lewat aplikasi Telegram.\nKredensial hanya tersimpan di perangkat ini.",
+                    net.mangdev.mangdrive.ui.components.t("Kode dikirim lewat aplikasi Telegram.\nKredensial hanya tersimpan di perangkat ini."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -259,7 +259,7 @@ fun MasukScreen(
 
         Spacer(Modifier.height(26.dp))
         TextButton(onClick = onEnterDemo) {
-            Text("Lihat demo tampilan (data contoh)")
+            Text(net.mangdev.mangdrive.ui.components.t("Lihat demo tampilan (data contoh)"))
         }
         Spacer(Modifier.height(8.dp))
         Surface(
@@ -277,7 +277,7 @@ fun MasukScreen(
                     modifier = Modifier.size(16.dp),
                 )
                 Text(
-                    "Bukan aplikasi Telegram",
+                    net.mangdev.mangdrive.ui.components.t("Bukan aplikasi Telegram"),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
@@ -298,7 +298,7 @@ private fun AuthField(
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        label = { Text(label) },
+        label = { Text(net.mangdev.mangdrive.ui.components.t(label)) },
         supportingText = helper?.let { { Text(it) } },
         singleLine = true,
         shape = RoundedCornerShape(16.dp),
@@ -324,7 +324,7 @@ private fun PrimaryAuthButton(label: String, busy: Boolean, onClick: () -> Unit)
                 strokeWidth = 2.5.dp,
             )
         } else {
-            Text(label, style = MaterialTheme.typography.labelLarge)
+            Text(net.mangdev.mangdrive.ui.components.t(label), style = MaterialTheme.typography.labelLarge)
         }
     }
 }
