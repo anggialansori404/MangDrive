@@ -96,7 +96,7 @@ fun TransferScreen(
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Transfer", style = MaterialTheme.typography.headlineMedium)
+                    Text(net.mangdev.mangdrive.ui.components.t("Transfer"), style = MaterialTheme.typography.headlineMedium)
                     Spacer(Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         MetaChip(
@@ -308,7 +308,7 @@ fun FavoritScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item {
-                Text("Favorit", style = MaterialTheme.typography.headlineMedium)
+                Text(net.mangdev.mangdrive.ui.components.t("Favorit"), style = MaterialTheme.typography.headlineMedium)
             }
             items(favorites, key = { it.id }) { file ->
                 FileListRow(file, tdClient, onClick = { selectedFile = file })
@@ -355,7 +355,7 @@ fun FavoritScreen(
             Mang(MangPose.SLEEP, modifier = Modifier.size(210.dp))
         }
         Spacer(Modifier.height(26.dp))
-        Text("Belum ada favorit", style = MaterialTheme.typography.titleLarge)
+        Text(net.mangdev.mangdrive.ui.components.t("Belum ada favorit"), style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.height(8.dp))
         Text(
             net.mangdev.mangdrive.ui.components.t("Tandai berkas dengan hati supaya cepat ditemukan di sini. Mang menunggu."),

@@ -107,7 +107,7 @@ fun LainnyaScreen(
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { Text("Lainnya", style = MaterialTheme.typography.headlineMedium) }
+        item { Text(net.mangdev.mangdrive.ui.components.t("Lainnya"), style = MaterialTheme.typography.headlineMedium) }
         item {
             Surface(
                 color = MaterialTheme.colorScheme.surfaceContainerLowest,
@@ -163,13 +163,13 @@ fun LainnyaScreen(
                 }
                 MenuRow(
                     Icons.Filled.SystemUpdate, net.mangdev.mangdrive.ui.components.t("Periksa pembaruan", "Check for updates"),
-                    "Versi terpasang 0.24.0 · OTA dari GitHub",
+                    "Versi terpasang 0.25.0 · OTA dari GitHub",
                 ) {
                     scope.launch {
                         val info = net.mangdev.mangdrive.data.OtaUpdate.check()
                         if (info == null) {
                             android.widget.Toast.makeText(
-                                context, "Sudah versi terbaru (0.24.0)",
+                                context, "Sudah versi terbaru (0.25.0)",
                                 android.widget.Toast.LENGTH_LONG,
                             ).show()
                         } else {
@@ -177,7 +177,7 @@ fun LainnyaScreen(
                         }
                     }
                 }
-                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 0.24.0 · lisensi GPL-3.0") {
+                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 0.25.0 · lisensi GPL-3.0") {
                     showAbout = true
                 }
             }
@@ -325,7 +325,7 @@ fun LainnyaScreen(
                             )
                             Spacer(Modifier.height(8.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                MetaChip("v0.24.0")
+                                MetaChip("v0.25.0")
                                 MetaChip("GPL-3.0")
                             }
                         }
@@ -531,7 +531,7 @@ private fun MenuRow(icon: ImageVector, title: String, subtitle: String, onClick:
             Column(Modifier.weight(1f)) {
                 Text(net.mangdev.mangdrive.ui.components.t(title), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    subtitle, style = MaterialTheme.typography.bodySmall,
+                    net.mangdev.mangdrive.ui.components.t(subtitle), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -564,7 +564,7 @@ fun TampilanScreen(
                 IconButton(onClick = onBack) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
                 }
-                Text("Tampilan", style = MaterialTheme.typography.headlineSmall)
+                Text(net.mangdev.mangdrive.ui.components.t("Tampilan"), style = MaterialTheme.typography.headlineSmall)
             }
         }
         item {
@@ -934,7 +934,7 @@ fun AccountScreen(
                 IconButton(onClick = onBack) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
                 }
-                Text("Akun Telegram", style = MaterialTheme.typography.headlineSmall)
+                Text(net.mangdev.mangdrive.ui.components.t("Akun Telegram"), style = MaterialTheme.typography.headlineSmall)
             }
         }
         item {

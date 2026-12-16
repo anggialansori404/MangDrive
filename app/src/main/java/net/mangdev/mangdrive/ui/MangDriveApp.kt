@@ -505,7 +505,7 @@ private fun UploadSheet(
         shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
     ) {
         Column(Modifier.padding(start = 22.dp, end = 22.dp, bottom = 36.dp)) {
-            Text("Unggah ke MangDrive", style = MaterialTheme.typography.titleLarge)
+            Text(net.mangdev.mangdrive.ui.components.t("Unggah ke MangDrive"), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(6.dp))
             Text(
                 "Berkas tersimpan sebagai pesan Telegram di chat tujuan, " +

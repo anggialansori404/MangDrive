@@ -368,7 +368,7 @@ fun SyncScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Wi-Fi saja", Modifier.weight(1f))
+                        Text(net.mangdev.mangdrive.ui.components.t("Wi-Fi saja"), Modifier.weight(1f))
                         Switch(
                             checked = wifiOnly,
                             onCheckedChange = { wifiOnly = it },

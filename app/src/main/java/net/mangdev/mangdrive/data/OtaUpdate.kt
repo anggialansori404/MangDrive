@@ -21,7 +21,7 @@ data class OtaInfo(
 )
 
 object OtaUpdate {
-    const val CURRENT_VERSION = "0.24.0"
+    const val CURRENT_VERSION = "0.25.0"
     private const val VERSION_URL =
         "https://github.com/anggialansori404/MangDrive/releases/download/debug/version.json"
     private const val RELEASE_BASE =

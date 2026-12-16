@@ -49,7 +49,7 @@ class SyncWorker(
                 ).absolutePath,
                 deviceModel = Build.MODEL ?: "Android",
                 systemVersion = "Android ${Build.VERSION.RELEASE}",
-                appVersion = "0.24.0",
+                appVersion = "0.25.0",
             ),
         )
         val ready = withTimeoutOrNull(60_000) {

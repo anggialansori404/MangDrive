@@ -95,7 +95,7 @@ fun MasukScreen(
             Mang(MangPose.WAVE, modifier = Modifier.size(188.dp))
         }
         Spacer(Modifier.height(18.dp))
-        Text("MangDrive", style = MaterialTheme.typography.headlineLarge)
+        Text(net.mangdev.mangdrive.ui.components.t("MangDrive"), style = MaterialTheme.typography.headlineLarge)
         Text(
             net.mangdev.mangdrive.ui.components.t("Drive pribadi dari akun Telegram kamu"),
             style = MaterialTheme.typography.bodyMedium,
@@ -198,7 +198,7 @@ fun MasukScreen(
                                     databaseDirectory = File(context.filesDir, "tdlib").absolutePath,
                                     deviceModel = Build.MODEL ?: "Android",
                                     systemVersion = "Android ${Build.VERSION.RELEASE}",
-                                    appVersion = "0.24.0",
+                                    appVersion = "0.25.0",
                                 )
                             )
                             if (tdClient.authState.value == AuthState.WaitPhoneNumber) {
@@ -223,7 +223,7 @@ fun MasukScreen(
                                 databaseDirectory = File(context.filesDir, "tdlib").absolutePath,
                                 deviceModel = Build.MODEL ?: "Android",
                                 systemVersion = "Android ${Build.VERSION.RELEASE}",
-                                appVersion = "0.24.0",
+                                appVersion = "0.25.0",
                             )
                         )
                         tdClient.requestQrLogin()
