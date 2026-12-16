@@ -198,7 +198,7 @@ fun MasukScreen(
                                     databaseDirectory = File(context.filesDir, "tdlib").absolutePath,
                                     deviceModel = Build.MODEL ?: "Android",
                                     systemVersion = "Android ${Build.VERSION.RELEASE}",
-                                    appVersion = "0.26.0",
+                                    appVersion = "0.27.0",
                                 )
                             )
                             if (tdClient.authState.value == AuthState.WaitPhoneNumber) {
@@ -223,7 +223,7 @@ fun MasukScreen(
                                 databaseDirectory = File(context.filesDir, "tdlib").absolutePath,
                                 deviceModel = Build.MODEL ?: "Android",
                                 systemVersion = "Android ${Build.VERSION.RELEASE}",
-                                appVersion = "0.26.0",
+                                appVersion = "0.27.0",
                             )
                         )
                         tdClient.requestQrLogin()

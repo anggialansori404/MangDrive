@@ -483,7 +483,79 @@ private val EN_EXTRA = mapOf(
 /** Dictionary lookup: Indonesian source string -> English when needed. */
 @androidx.compose.runtime.Composable
 fun t(id: String): String =
-    if (LocalLanguage.current == "en") EN_STRINGS[id] ?: EN_EXTRA[id] ?: tr(id) else id
+    if (LocalLanguage.current == "en") EN_STRINGS[id] ?: EN_EXTRA[id] ?: EN_AUDIT[id] ?: tr(id) else id
+
+
+private val EN_AUDIT = mapOf(
+    "Mode demo" to "Demo mode",
+    "Keluar dari mode demo" to "Exit demo mode",
+    "Keluar dari mode demo?" to "Exit demo mode?",
+    "Muat ulang" to "Reload",
+    "Pengembang" to "Developer",
+    "Pilih folder tujuan" to "Choose destination folder",
+    "Pindah ke folder" to "Move to folder",
+    "Pratinjau asli tersedia setelah login Telegram." to "Real preview is available after Telegram login.",
+    "Pratinjau gagal diunduh. Coba tombol unduh." to "Preview failed to download. Try the download button.",
+    "Proxy aktif" to "Proxy active",
+    "SOCKS5 / HTTP untuk koneksi Telegram" to "SOCKS5 / HTTP for the Telegram connection",
+    "Tampilan awal folder" to "Folder start layout",
+    "Tampilan daftar" to "List layout",
+    "Tampilan kisi" to "Grid layout",
+    "Tema hitam pekat" to "Pure black theme",
+    "Tersimpan offline" to "Saved offline",
+    "Tersimpan" to "Saved",
+    "Tidak ada folder cocok." to "No matching folders.",
+    "Transfer selesai" to "Transfers complete",
+    "URL tidak valid" to "Invalid URL",
+    "Unduh & pasang" to "Download & install",
+    "Warna dinamis" to "Dynamic color",
+    "Kata sandi cloud (2FA)" to "Cloud password (2FA)",
+    "Kata sandi tersimpan" to "Passphrase saved",
+    "Kirim kode masuk" to "Send login code",
+    "Kode QR masuk" to "Login QR code",
+    "Kode masuk" to "Login code",
+    "Kode masuk biasanya 5 digit." to "The login code is usually 5 digits.",
+    "Konflik tidak ditimpa diam-diam." to "Conflicts are never silently overwritten.",
+    "Memuat akun…" to "Loading account…",
+    "Mengunduh dari tautan…" to "Downloading from link…",
+    "Nama folder kosong" to "Folder name is empty",
+    "Pilih folder Telegram tujuan:" to "Choose the destination Telegram folder:",
+    "Verifikasi kode" to "Verify code",
+    "Belum" to "Not yet",
+    "Channel privat" to "Private channel",
+    "Hapus mapping" to "Delete mapping",
+    "Nama (@username) · +62…" to "Name (@username) · +62…",
+    "Proses unduh juga terlihat di tab Transfer." to "Download progress also shows in the Transfers tab.",
+    "Semua unggahan/unduhan MangDrive selesai." to "All MangDrive uploads/downloads are complete.",
+    "Gagal mengunduh dari tautan" to "Failed to download from link",
+    "Gagal mengunduh pembaruan." to "Failed to download the update.",
+    "Kata sandi salah atau berkas rusak" to "Wrong passphrase or corrupted file",
+    "Atur kata sandi enkripsi di Lainnya dulu" to "Set the encryption passphrase in More first",
+    "Mode demo: unduhan asli setelah login." to "Demo mode: real downloads after login.",
+    "Mode demo: unggahan asli setelah login." to "Demo mode: real uploads after login.",
+    "Nama tampil di MangDrive (disimpan sebagai caption Telegram)." to
+        "Display name in MangDrive (stored as the Telegram caption).",
+    "Nomor telepon belum lengkap, sertakan kode negara." to
+        "Phone number is incomplete, include the country code.",
+    "Isi API ID dan API Hash dulu untuk masuk dengan QR." to
+        "Enter API ID and API Hash first to log in with QR.",
+    "Izinkan MangDrive memasang aplikasi, lalu periksa pembaruan lagi." to
+        "Allow MangDrive to install apps, then check for updates again.",
+    "Kode dikirim lewat aplikasi Telegram." to "Code sent via the Telegram app.",
+    "Masuk dulu, lalu bagikan lagi berkasnya ke MangDrive." to
+        "Log in first, then share the file to MangDrive again.",
+    "Pengaturan → Perangkat → Hubungkan Perangkat Desktop" to
+        "Settings → Devices → Link Desktop Device",
+    "Folder belum termuat. Periksa koneksi, lalu ketuk ikon muat ulang di kanan atas." to
+        "Folders not loaded yet. Check your connection, then tap the reload icon at top right.",
+    "Berkas ini belum diunduh ke perangkat. " to "This file is not downloaded to the device yet. ",
+    "Tidak ada pratinjau untuk jenis berkas ini. " to "No preview for this file type. ",
+    "Unggahan dan berkas yang disimpan dari Telegram " to "Uploads and files saved from Telegram ",
+    "Versi terpasang " to "Installed version ",
+    "Selesai · " to "Done · ",
+    "arsip" to "archive", "dokumen" to "document", "foto" to "photo",
+    "Tidak bisa menulis" to "Cannot write",
+)
 
 object Lang { @Volatile var current: String = "id" }
 
@@ -492,6 +564,7 @@ fun tr(message: String): String {
     if (Lang.current != "en") return message
     EN_STRINGS[message]?.let { return it }
     EN_EXTRA[message]?.let { return it }
+    EN_AUDIT[message]?.let { return it }
     var out = message
     val swaps = listOf(
         "berkas dihapus" to "files deleted", " berkas" to " files",

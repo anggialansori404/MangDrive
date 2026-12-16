@@ -1,1 +1,2 @@
-• Bilingual total: toast & notifikasi ikut bahasa
+• Audit bilingual menyeluruh semua menu
+• Filter tampil + pagination di tab Files (daftar folder)

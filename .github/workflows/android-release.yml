@@ -50,7 +50,7 @@ jobs:
           cd app/build/outputs/apk/release
           for f in *.apk; do
             abi=$(echo "$f" | sed -E 's/.*-(armeabi-v7a|arm64-v8a|x86_64)-.*/\1/')
-            mv "$f" "MangDrive-0.26.0-${GITHUB_SHA::7}-$abi-release.apk"
+            mv "$f" "MangDrive-0.27.0-${GITHUB_SHA::7}-$abi-release.apk"
           done
           ls -la
 
