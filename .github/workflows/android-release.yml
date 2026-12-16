@@ -80,5 +80,5 @@ jobs:
           body: |
             Split per ABI (no universal APK): arm64-v8a for most modern phones,
             armeabi-v7a for older 32-bit devices, x86_64 for emulators.
-            Note: APKs are unsigned until release signing secrets are configured.
+            Signed with the MangDrive release key.
           files: app/build/outputs/apk/release/*.apk
