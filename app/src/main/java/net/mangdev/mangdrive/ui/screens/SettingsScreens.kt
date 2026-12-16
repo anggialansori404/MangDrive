@@ -163,13 +163,13 @@ fun LainnyaScreen(
                 }
                 MenuRow(
                     Icons.Filled.SystemUpdate, net.mangdev.mangdrive.ui.components.t("Periksa pembaruan", "Check for updates"),
-                    "Versi terpasang 1.0.2 · OTA dari GitHub",
+                    "Versi terpasang 1.0.3 · OTA dari GitHub",
                 ) {
                     scope.launch {
-                        val info = net.mangdev.mangdrive.data.OtaUpdate.check()
+                        val info = net.mangdev.mangdrive.data.OtaUpdate.check(context)
                         if (info == null) {
                             android.widget.Toast.makeText(
-                                context, net.mangdev.mangdrive.ui.components.tr("Sudah versi terbaru (1.0.2)"),
+                                context, net.mangdev.mangdrive.ui.components.tr("Sudah versi terbaru (1.0.3)"),
                                 android.widget.Toast.LENGTH_LONG,
                             ).show()
                         } else {
@@ -177,7 +177,7 @@ fun LainnyaScreen(
                         }
                     }
                 }
-                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 1.0.2 · lisensi GPL-3.0") {
+                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 1.0.3 · lisensi GPL-3.0") {
                     showAbout = true
                 }
             }
@@ -328,7 +328,7 @@ fun LainnyaScreen(
                             )
                             Spacer(Modifier.height(8.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                MetaChip("v1.0.2")
+                                MetaChip("v1.0.3")
                                 MetaChip("GPL-3.0")
                             }
                         }
