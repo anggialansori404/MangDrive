@@ -551,7 +551,8 @@ private val EN_AUDIT = mapOf(
     "Berkas ini belum diunduh ke perangkat. " to "This file is not downloaded to the device yet. ",
     "Tidak ada pratinjau untuk jenis berkas ini. " to "No preview for this file type. ",
     "Unggahan dan berkas yang disimpan dari Telegram " to "Uploads and files saved from Telegram ",
-    "Versi terpasang " to "Installed version ",
+    "Versi terpasang " to "Installed version ", "Versi " to "Version ",
+        "lisensi" to "license", "OTA dari GitHub" to "OTA from GitHub",
     "Selesai · " to "Done · ",
     "arsip" to "archive", "dokumen" to "document", "foto" to "photo",
     "Tidak bisa menulis" to "Cannot write",
@@ -574,6 +575,19 @@ private val EN_AUDIT = mapOf(
     "Sesi tersimpan aman di perangkat ini. " to
         "The session is stored safely on this device. ",
     "untuk masuk dengan akun asli." to "to log in with a real account.",
+    "Cache pratinjau:" to "Preview cache:",
+    "Berkas asli tetap aman di Telegram; membersihkan cache hanya menghapus salinan pratinjau di perangkat." to
+        "Original files stay safe in Telegram; clearing cache only deletes preview copies on the device.",
+    "Dipakai untuk mengenkripsi unggahan (.mangenc) dan membuka unduhan terenkripsi. Disimpan terenkripsi di perangkat (Android Keystore)." to
+        "Used to encrypt uploads (.mangenc) and open encrypted downloads. Stored encrypted on device (Android Keystore).",
+    "Cadangkan folder lokal ke folder Telegram (unggah saja). Konflik tidak ditimpa diam-diam." to
+        "Back up a local folder to a Telegram folder (upload only). Conflicts are never silently overwritten.",
+    "Telegram-Drive oleh caamer20" to "Telegram-Drive by caamer20",
+    "Repositori referensi" to "Reference repository",
+    "Implementasi" to "Implementation",
+    "Lisensi" to "License",
+    "Username (opsional)" to "Username (optional)",
+    "Password (opsional)" to "Password (optional)",
     "Belum terhubung ke Telegram. Keluar dari demo " to
         "Not connected to Telegram. Exit demo ",
 )
