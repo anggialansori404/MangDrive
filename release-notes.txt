@@ -1,1 +1,3 @@
-• Release signing via CI secrets (siap release build)
+• MangDrive 1.0.0 — rilis stabil pertama
+• Telegram sebagai cloud storage: folder, unggah, unduh, ZIP, enkripsi, sinkron folder
+• Bilingual Indonesia/English
