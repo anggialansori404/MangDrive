@@ -186,7 +186,7 @@ fun BerkasScreen(
                 )
             }
         }
-        items(paged, key = { it.id }) { folder ->
+        items(visible, key = { it.chatId }) { folder ->
             FolderRow(
                 folder = folder,
                 tdClient = tdClient,
