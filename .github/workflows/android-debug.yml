@@ -48,12 +48,12 @@ jobs:
           cd app/build/outputs/apk/debug
           for f in *.apk; do
             abi=$(echo "$f" | sed -E 's/.*-(armeabi-v7a|arm64-v8a|x86_64)-.*/\1/')
-            mv "$f" "MangDrive-0.28.0-${GITHUB_SHA::7}-$abi-debug.apk"
+            mv "$f" "MangDrive-0.29.0-${GITHUB_SHA::7}-$abi-debug.apk"
           done
           ls -la
           NOTES=$(python3 -c "import json;print(json.dumps(open('$GITHUB_WORKSPACE/release-notes.txt').read().strip())[1:-1])")
           cat > version.json <<EOF
-          {"version":"0.28.0","commit":"${GITHUB_SHA::7}","apk":"MangDrive-0.28.0-${GITHUB_SHA::7}-ABI-debug.apk","notes":"$NOTES"}
+          {"version":"0.29.0","commit":"${GITHUB_SHA::7}","apk":"MangDrive-0.29.0-${GITHUB_SHA::7}-ABI-debug.apk","notes":"$NOTES"}
           EOF
           cat version.json
 
