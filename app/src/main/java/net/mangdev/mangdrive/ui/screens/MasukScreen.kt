@@ -95,7 +95,7 @@ fun MasukScreen(
             Mang(MangPose.WAVE, modifier = Modifier.size(188.dp))
         }
         Spacer(Modifier.height(18.dp))
-        Text("MangDrive", style = MaterialTheme.typography.headlineLarge)
+        Text(net.mangdev.mangdrive.ui.components.t("MangDrive"), style = MaterialTheme.typography.headlineLarge)
         Text(
             net.mangdev.mangdrive.ui.components.t("Drive pribadi dari akun Telegram kamu"),
             style = MaterialTheme.typography.bodyMedium,

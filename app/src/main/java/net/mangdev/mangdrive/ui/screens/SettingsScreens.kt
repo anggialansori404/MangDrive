@@ -107,7 +107,7 @@ fun LainnyaScreen(
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { Text("Lainnya", style = MaterialTheme.typography.headlineMedium) }
+        item { Text(net.mangdev.mangdrive.ui.components.t("Lainnya"), style = MaterialTheme.typography.headlineMedium) }
         item {
             Surface(
                 color = MaterialTheme.colorScheme.surfaceContainerLowest,
@@ -564,7 +564,7 @@ fun TampilanScreen(
                 IconButton(onClick = onBack) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
                 }
-                Text("Tampilan", style = MaterialTheme.typography.headlineSmall)
+                Text(net.mangdev.mangdrive.ui.components.t("Tampilan"), style = MaterialTheme.typography.headlineSmall)
             }
         }
         item {
@@ -934,7 +934,7 @@ fun AccountScreen(
                 IconButton(onClick = onBack) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
                 }
-                Text("Akun Telegram", style = MaterialTheme.typography.headlineSmall)
+                Text(net.mangdev.mangdrive.ui.components.t("Akun Telegram"), style = MaterialTheme.typography.headlineSmall)
             }
         }
         item {

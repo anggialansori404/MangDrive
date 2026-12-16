@@ -159,7 +159,7 @@ fun BerkasScreen(
                 SectionTitle("Folder", Modifier.weight(1f))
                 if (hiddenFolders.isNotEmpty()) {
                     TextButton(onClick = { showHidden = !showHidden }) {
-                        Text(if (showHidden) "Sembunyikan lagi" else "Tampilkan tersembunyi")
+                        Text(net.mangdev.mangdrive.ui.components.t(if (showHidden) "Sembunyikan lagi" else "Tampilkan tersembunyi"))
                     }
                 }
             }
@@ -186,7 +186,7 @@ fun BerkasScreen(
                 )
             }
         }
-        items(visible, key = { it.id }) { folder ->
+        items(paged, key = { it.id }) { folder ->
             FolderRow(
                 folder = folder,
                 tdClient = tdClient,
@@ -415,7 +415,7 @@ private fun FolderRow(
                 }) { Text(net.mangdev.mangdrive.ui.components.t("Simpan")) }
             },
             dismissButton = {
-                TextButton(onClick = { renameOpen = false }) { Text("Batal", maxLines = 1, softWrap = false) }
+                TextButton(onClick = { renameOpen = false }) { Text(net.mangdev.mangdrive.ui.components.t("Batal"), maxLines = 1, softWrap = false) }
             },
         )
     }
@@ -483,6 +483,14 @@ fun FolderScreen(
         }
     }
 
+    var pageSize by remember { mutableStateOf(20) }
+    var pageIndex by remember { mutableStateOf(0) }
+    val pageCount = if (pageSize <= 0) 1
+        else maxOf(1, (visible.size + pageSize - 1) / pageSize)
+    val safePage = pageIndex.coerceIn(0, pageCount - 1)
+    val paged = if (pageSize <= 0) visible
+        else visible.drop(safePage * pageSize).take(pageSize)
+
     Column(modifier = modifier.fillMaxSize().padding(top = 14.dp)) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp),
@@ -517,7 +525,7 @@ fun FolderScreen(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
-                    "${selectedIds.size} dipilih",
+                    "${selectedIds.size} " + net.mangdev.mangdrive.ui.components.t("dipilih"),
                     style = MaterialTheme.typography.titleSmall,
                     maxLines = 1, softWrap = false,
                     modifier = Modifier.padding(end = 4.dp),
@@ -590,7 +598,7 @@ fun FolderScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             listOf("Semua", "Foto", "Video", "Dokumen", "Audio").forEach { label ->
-                FilterChip(label, label == filter) { filter = label }
+                FilterChip(label, label == filter) { filter = label; pageIndex = 0 }
             }
         }
         Row(
@@ -598,7 +606,7 @@ fun FolderScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                "${visible.size} berkas",
+                "${visible.size} " + net.mangdev.mangdrive.ui.components.t("berkas"),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f),
@@ -614,6 +622,36 @@ fun FolderScreen(
                     )
                 }
             }
+        }
+        Row(
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                net.mangdev.mangdrive.ui.components.t("Tampilkan"),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            listOf(10, 20, 50, 0).forEach { size ->
+                FilterChip(
+                    if (size == 0) "Semua" else size.toString(),
+                    pageSize == size,
+                ) { pageSize = size; pageIndex = 0 }
+            }
+            Spacer(Modifier.weight(1f))
+            TextButton(
+                enabled = safePage > 0,
+                onClick = { pageIndex = safePage - 1 },
+            ) { Text("‹") }
+            Text(
+                "${safePage + 1}/$pageCount",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            TextButton(
+                enabled = safePage < pageCount - 1,
+                onClick = { pageIndex = safePage + 1 },
+            ) { Text("›") }
         }
         if (loading) {
             Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
@@ -637,7 +675,7 @@ fun FolderScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
-                items(visible, key = { it.id }) { file ->
+                items(paged, key = { it.id }) { file ->
                     FileGridCell(
                         file, tdClient, selected = file.id in selectedIds,
                         onClick = {
@@ -671,7 +709,7 @@ fun FolderScreen(
                                 },
                             ) {
                                 Text(
-                                    if (loadingMore) "Memuat…" else "Muat lebih banyak",
+                                    net.mangdev.mangdrive.ui.components.t(if (loadingMore) "Memuat…" else "Muat lebih banyak"),
                                 )
                             }
                         }
@@ -684,7 +722,7 @@ fun FolderScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
-                items(visible, key = { it.id }) { file ->
+                items(paged, key = { it.id }) { file ->
                     FileListRow(
                         file, tdClient, selected = file.id in selectedIds,
                         onClick = {
@@ -718,7 +756,7 @@ fun FolderScreen(
                                 },
                             ) {
                                 Text(
-                                    if (loadingMore) "Memuat…" else "Muat lebih banyak",
+                                    net.mangdev.mangdrive.ui.components.t(if (loadingMore) "Memuat…" else "Muat lebih banyak"),
                                 )
                             }
                         }
@@ -788,7 +826,7 @@ fun FolderScreen(
             },
             confirmButton = {},
             dismissButton = {
-                TextButton(onClick = { bulkMove = false }) { Text("Batal", maxLines = 1, softWrap = false) }
+                TextButton(onClick = { bulkMove = false }) { Text(net.mangdev.mangdrive.ui.components.t("Batal"), maxLines = 1, softWrap = false) }
             },
         )
     }
@@ -1192,7 +1230,7 @@ fun FileDetailSheet(
             },
             confirmButton = {},
             dismissButton = {
-                TextButton(onClick = { moveMode = null }) { Text("Batal", maxLines = 1, softWrap = false) }
+                TextButton(onClick = { moveMode = null }) { Text(net.mangdev.mangdrive.ui.components.t("Batal"), maxLines = 1, softWrap = false) }
             },
         )
     }
@@ -1213,10 +1251,10 @@ fun FileDetailSheet(
                             toast("Gagal menghapus berkas")
                         }
                     }
-                }) { Text("Hapus", maxLines = 1, softWrap = false) }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Hapus"), maxLines = 1, softWrap = false) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmDelete = false }) { Text("Batal", maxLines = 1, softWrap = false) }
+                TextButton(onClick = { confirmDelete = false }) { Text(net.mangdev.mangdrive.ui.components.t("Batal"), maxLines = 1, softWrap = false) }
             },
         )
     }
