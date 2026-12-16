@@ -198,7 +198,7 @@ fun MasukScreen(
                                     databaseDirectory = File(context.filesDir, "tdlib").absolutePath,
                                     deviceModel = Build.MODEL ?: "Android",
                                     systemVersion = "Android ${Build.VERSION.RELEASE}",
-                                    appVersion = "0.28.0",
+                                    appVersion = "0.29.0",
                                 )
                             )
                             if (tdClient.authState.value == AuthState.WaitPhoneNumber) {
@@ -223,7 +223,7 @@ fun MasukScreen(
                                 databaseDirectory = File(context.filesDir, "tdlib").absolutePath,
                                 deviceModel = Build.MODEL ?: "Android",
                                 systemVersion = "Android ${Build.VERSION.RELEASE}",
-                                appVersion = "0.28.0",
+                                appVersion = "0.29.0",
                             )
                         )
                         tdClient.requestQrLogin()
@@ -258,9 +258,6 @@ fun MasukScreen(
         }
 
         Spacer(Modifier.height(26.dp))
-        TextButton(onClick = onEnterDemo) {
-            Text(net.mangdev.mangdrive.ui.components.t("Lihat demo tampilan (data contoh)"))
-        }
         Spacer(Modifier.height(8.dp))
         Surface(
             color = MaterialTheme.colorScheme.secondaryContainer,
