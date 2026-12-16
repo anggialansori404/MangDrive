@@ -198,7 +198,7 @@ fun MetaChip(
             Icon(icon, contentDescription = null, tint = contentColor, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(5.dp))
         }
-        Text(text, style = MaterialTheme.typography.labelSmall, color = contentColor, maxLines = 1, softWrap = false)
+        Text(t(text), style = MaterialTheme.typography.labelSmall, color = contentColor, maxLines = 1, softWrap = false)
     }
 }
 
