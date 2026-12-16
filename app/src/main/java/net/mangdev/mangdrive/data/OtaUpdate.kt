@@ -22,14 +22,23 @@ data class OtaInfo(
 
 object OtaUpdate {
     const val CURRENT_VERSION = "1.0.3"
-    private const val VERSION_URL =
-        "https://github.com/anggialansori404/MangDrive/releases/download/debug/version.json"
-    private const val RELEASE_BASE =
-        "https://github.com/anggialansori404/MangDrive/releases/download/debug/"
+    private const val BASE =
+        "https://github.com/anggialansori404/MangDrive/releases/download/"
+    private var releaseBase = BASE + "debug/"
 
-    suspend fun check(): OtaInfo? = withContext(Dispatchers.IO) {
+    private fun isDebuggable(context: Context): Boolean =
+        (context.applicationInfo.flags and
+            android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+
+    suspend fun check(context: Context? = null): OtaInfo? = withContext(Dispatchers.IO) {
+        val channel = if (context != null && !isDebuggable(context)) {
+            "version-release.json"
+        } else {
+            "version.json"
+        }
+        val versionUrl = BASE + "debug/" + channel
         runCatching {
-            val connection = URL(VERSION_URL).openConnection() as HttpURLConnection
+            val connection = URL(versionUrl).openConnection() as HttpURLConnection
             connection.connectTimeout = 10_000
             connection.readTimeout = 10_000
             connection.instanceFollowRedirects = true
@@ -40,6 +49,7 @@ object OtaUpdate {
             val abi = Build.SUPPORTED_ABIS.firstOrNull {
                 it in listOf("arm64-v8a", "armeabi-v7a", "x86_64")
             } ?: "arm64-v8a"
+            releaseBase = json.optString("base").ifBlank { BASE + "debug/" }
             OtaInfo(
                 version = version,
                 commit = json.optString("commit"),
@@ -81,7 +91,7 @@ object OtaUpdate {
                 val dest = File(dir, info.apkName)
                 dest.delete()
                 val connection =
-                    URL(RELEASE_BASE + info.apkName).openConnection() as HttpURLConnection
+                    URL(releaseBase + info.apkName).openConnection() as HttpURLConnection
                 connection.connectTimeout = 15_000
                 connection.readTimeout = 60_000
                 connection.instanceFollowRedirects = true

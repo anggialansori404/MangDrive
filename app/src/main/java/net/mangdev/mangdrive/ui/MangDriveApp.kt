@@ -108,7 +108,7 @@ fun MangDriveApp(settingsRepository: SettingsRepository, tdClient: TdClient) {
     var otaProgress by remember { mutableStateOf(0f) }
     val appContext = androidx.compose.ui.platform.LocalContext.current
     androidx.compose.runtime.LaunchedEffect(Unit) {
-        otaInfo = net.mangdev.mangdrive.data.OtaUpdate.check()
+        otaInfo = net.mangdev.mangdrive.data.OtaUpdate.check(appContext)
     }
 
     val inApp = demoMode || authState == AuthState.Ready

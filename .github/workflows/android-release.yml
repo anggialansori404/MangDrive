@@ -82,3 +82,12 @@ jobs:
             armeabi-v7a for older 32-bit devices, x86_64 for emulators.
             Signed with the MangDrive release key.
           files: app/build/outputs/apk/release/*.apk
+
+      - name: Publish release OTA pointer
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES=$(python3 -c "import json;print(json.dumps(open('release-notes.txt').read().strip()))")
+          printf '{"version":"1.0.3","commit":"%s","apk":"MangDrive-1.0.3-%s-ABI-release.apk","base":"https://github.com/anggialansori404/MangDrive/releases/download/%s/","notes":%s}' "${GITHUB_SHA::7}" "${GITHUB_SHA::7}" "${GITHUB_REF_NAME}" "$NOTES" > version-release.json
+          gh release upload debug version-release.json --clobber

@@ -166,7 +166,7 @@ fun LainnyaScreen(
                     "Versi terpasang 1.0.3 · OTA dari GitHub",
                 ) {
                     scope.launch {
-                        val info = net.mangdev.mangdrive.data.OtaUpdate.check()
+                        val info = net.mangdev.mangdrive.data.OtaUpdate.check(context)
                         if (info == null) {
                             android.widget.Toast.makeText(
                                 context, net.mangdev.mangdrive.ui.components.tr("Sudah versi terbaru (1.0.3)"),
