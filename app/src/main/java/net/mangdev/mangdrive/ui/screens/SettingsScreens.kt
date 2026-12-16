@@ -163,13 +163,13 @@ fun LainnyaScreen(
                 }
                 MenuRow(
                     Icons.Filled.SystemUpdate, net.mangdev.mangdrive.ui.components.t("Periksa pembaruan", "Check for updates"),
-                    "Versi terpasang 0.30.0 · OTA dari GitHub",
+                    "Versi terpasang 0.31.0 · OTA dari GitHub",
                 ) {
                     scope.launch {
                         val info = net.mangdev.mangdrive.data.OtaUpdate.check()
                         if (info == null) {
                             android.widget.Toast.makeText(
-                                context, net.mangdev.mangdrive.ui.components.tr("Sudah versi terbaru (0.30.0)"),
+                                context, net.mangdev.mangdrive.ui.components.tr("Sudah versi terbaru (0.31.0)"),
                                 android.widget.Toast.LENGTH_LONG,
                             ).show()
                         } else {
@@ -177,7 +177,7 @@ fun LainnyaScreen(
                         }
                     }
                 }
-                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 0.30.0 · lisensi GPL-3.0") {
+                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 0.31.0 · lisensi GPL-3.0") {
                     showAbout = true
                 }
             }
@@ -192,9 +192,11 @@ fun LainnyaScreen(
             title = { Text(net.mangdev.mangdrive.ui.components.t("Penyimpanan & cache")) },
             text = {
                 Text(
-                    "Cache pratinjau: ${net.mangdev.mangdrive.data.formatBytes(cacheBytes)}. " +
-                        "Berkas asli tetap aman di Telegram; membersihkan cache " +
-                        "hanya menghapus salinan pratinjau di perangkat.",
+                    net.mangdev.mangdrive.ui.components.t("Cache pratinjau:") +
+                        " ${net.mangdev.mangdrive.data.formatBytes(cacheBytes)}. " +
+                        net.mangdev.mangdrive.ui.components.t(
+                            "Berkas asli tetap aman di Telegram; membersihkan cache hanya menghapus salinan pratinjau di perangkat."
+                        ),
                 )
             },
             confirmButton = {
@@ -325,7 +327,7 @@ fun LainnyaScreen(
                             )
                             Spacer(Modifier.height(8.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                MetaChip("v0.30.0")
+                                MetaChip("v0.31.0")
                                 MetaChip("GPL-3.0")
                             }
                         }
@@ -354,7 +356,7 @@ fun LainnyaScreen(
                                 modifier = Modifier.weight(1f),
                             )
                             Text(
-                                value,
+                                net.mangdev.mangdrive.ui.components.t(value),
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.End,
@@ -394,9 +396,9 @@ fun LainnyaScreen(
             text = {
                 Column {
                     Text(
-                        "Dipakai untuk mengenkripsi unggahan (.mangenc) " +
-                            "dan membuka unduhan terenkripsi. Disimpan " +
-                            "terenkripsi di perangkat (Android Keystore).",
+                        net.mangdev.mangdrive.ui.components.t(
+                            "Dipakai untuk mengenkripsi unggahan (.mangenc) dan membuka unduhan terenkripsi. Disimpan terenkripsi di perangkat (Android Keystore)."
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

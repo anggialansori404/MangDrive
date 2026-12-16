@@ -220,8 +220,9 @@ fun SyncScreen(
                 )
             }
             Text(
-                "Cadangkan folder lokal ke folder Telegram (unggah saja). " +
-                    "Konflik tidak ditimpa diam-diam.",
+                net.mangdev.mangdrive.ui.components.t(
+                    "Cadangkan folder lokal ke folder Telegram (unggah saja). Konflik tidak ditimpa diam-diam."
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
