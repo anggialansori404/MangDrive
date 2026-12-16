@@ -129,15 +129,17 @@ fun PreviewScreen(
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
+                        net.mangdev.mangdrive.ui.components.t(
                         "${file.sizeLabel} · ${file.dateLabel}" +
-                            if (file.folderName.isNotBlank()) " · ${file.folderName}" else "",
+                            if (file.folderName.isNotBlank()) " · ${file.folderName}" else ""),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
+                        net.mangdev.mangdrive.ui.components.t(
                         "Berkas ini belum diunduh ke perangkat. " +
-                            "Pratinjau akan mengunduhnya dulu (${file.sizeLabel}).",
+                            "Pratinjau akan mengunduhnya dulu (${file.sizeLabel})."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -216,9 +218,10 @@ private fun PreviewContent(file: DriveFile, local: File, tdClient: TdClient) {
             Mang(MangPose.HOLD, modifier = Modifier.size(110.dp))
             Spacer(Modifier.height(12.dp))
             Text(
+                net.mangdev.mangdrive.ui.components.t(
                 "Tidak ada pratinjau untuk jenis berkas ini. " +
                     "Berkas sudah terunduh di perangkat; pakai tombol unduh " +
-                    "untuk menyimpannya ke folder Download.",
+                    "untuk menyimpannya ke folder Download."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

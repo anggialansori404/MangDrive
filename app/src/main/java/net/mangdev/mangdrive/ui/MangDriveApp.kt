@@ -311,9 +311,10 @@ fun MangDriveApp(settingsRepository: SettingsRepository, tdClient: TdClient) {
                 text = {
                     Column {
                         Text(
+                            net.mangdev.mangdrive.ui.components.t(
                             "MangDrive ${info.version} (${info.commit}) tersedia. " +
                                 "Versi terpasang " +
-                                net.mangdev.mangdrive.data.OtaUpdate.CURRENT_VERSION + ".",
+                                net.mangdev.mangdrive.data.OtaUpdate.CURRENT_VERSION + "."),
                         )
                         if (info.notes.isNotBlank()) {
                             Spacer(Modifier.height(12.dp))

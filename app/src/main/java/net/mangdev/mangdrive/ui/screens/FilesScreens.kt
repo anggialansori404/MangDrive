@@ -383,6 +383,20 @@ private fun FolderRow(
                         )
                     }
                     androidx.compose.material3.DropdownMenuItem(
+                        text = { Text(net.mangdev.mangdrive.ui.components.t("Unduh folder sebagai ZIP")) },
+                        onClick = {
+                            menuOpen = false
+                            scope.launch {
+                                val msg = downloadFolderAsZip(context, tdClient, folder)
+                                Toast.makeText(
+                                    context,
+                                    net.mangdev.mangdrive.ui.components.tr(msg),
+                                    Toast.LENGTH_LONG,
+                                ).show()
+                            }
+                        },
+                    )
+                    androidx.compose.material3.DropdownMenuItem(
                         text = { Text(net.mangdev.mangdrive.ui.components.t(if (isHidden) "Tampilkan" else "Sembunyikan")) },
                         onClick = {
                             menuOpen = false
@@ -401,8 +415,9 @@ private fun FolderRow(
             title = { Text(net.mangdev.mangdrive.ui.components.t("Hapus folder?")) },
             text = {
                 Text(
+                    net.mangdev.mangdrive.ui.components.t(
                     "Anda akan keluar dari chat \"${folder.name}\". " +
-                        "Berkas di dalamnya tidak bisa diakses lagi dari MangDrive.",
+                        "Berkas di dalamnya tidak bisa diakses lagi dari MangDrive."),
                 )
             },
             confirmButton = {

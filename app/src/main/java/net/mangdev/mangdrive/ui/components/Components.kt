@@ -432,6 +432,12 @@ private val EN_EXTRA = mapOf(
         "Unggahan dan unduhan MangDrive" to "MangDrive uploads and downloads",
         "Mengunggah ke MangDrive" to "Uploading to MangDrive",
         "Mengunduh dari MangDrive" to "Downloading from MangDrive",
+        "Unggahan dan berkas yang disimpan dari Telegram akan tercatat di sini." to
+            "Uploads and files saved from Telegram will be recorded here.",
+        "Anda akan keluar dari chat" to "You will leave the chat",
+        "Berkas sudah terunduh di perangkat; pakai tombol unduh untuk menyimpannya ke folder Download." to
+            "The file is already downloaded; use the download button to save it to the Download folder.",
+        "Pindai dari Telegram di perangkat lain:" to "Scan from Telegram on another device:",
     "Folder dihapus" to "Folder deleted",
     "Favorit diperbarui" to "Favorites updated",
     "Batalkan" to "Cancel transfer",
@@ -568,12 +574,20 @@ private val EN_AUDIT = mapOf(
         "Folders not loaded yet. Check your connection, then tap the reload icon at top right.",
     "Berkas ini belum diunduh ke perangkat. " to "This file is not downloaded to the device yet. ",
     "Tidak ada pratinjau untuk jenis berkas ini. " to "No preview for this file type. ",
-    "Unggahan dan berkas yang disimpan dari Telegram " to "Uploads and files saved from Telegram ",
+    "Unggahan dan berkas yang disimpan dari Telegram akan tercatat di sini." to
+        "Uploads and files saved from Telegram will be recorded here.",
+    "Anda akan keluar dari chat" to "You will leave the chat",
+    "Pindai dari Telegram di perangkat lain:" to "Scan from Telegram on another device:",
+    "tersedia." to "is available.",
+    "Berkas ini belum diunduh ke perangkat." to "This file is not downloaded to the device yet.",
+    "Tidak ada pratinjau untuk jenis berkas ini." to "No preview for this file type.",
     "Versi terpasang " to "Installed version ", "Versi " to "Version ",
         "lisensi" to "license", "OTA dari GitHub" to "OTA from GitHub",
     "Selesai · " to "Done · ",
     "arsip" to "archive", "dokumen" to "document", "foto" to "photo",
     "Tidak bisa menulis" to "Cannot write",
+    "Unduh folder sebagai ZIP" to "Download folder as ZIP",
+    "Folder kosong" to "Folder is empty",
     "Mapping ditambahkan" to "Mapping added",
     "Terakhir: " to "Last: ",
     "tidak akan disinkronkan lagi. Berkas tidak dihapus." to
@@ -690,6 +704,12 @@ fun tr(message: String): String {
         "Unggahan dan unduhan MangDrive" to "MangDrive uploads and downloads",
         "Mengunggah ke MangDrive" to "Uploading to MangDrive",
         "Mengunduh dari MangDrive" to "Downloading from MangDrive",
+        "Unggahan dan berkas yang disimpan dari Telegram akan tercatat di sini." to
+            "Uploads and files saved from Telegram will be recorded here.",
+        "Anda akan keluar dari chat" to "You will leave the chat",
+        "Berkas sudah terunduh di perangkat; pakai tombol unduh untuk menyimpannya ke folder Download." to
+            "The file is already downloaded; use the download button to save it to the Download folder.",
+        "Pindai dari Telegram di perangkat lain:" to "Scan from Telegram on another device:",
         "Folder dihapus" to "Folder deleted",
     )
     for ((id, en) in swaps) out = out.replace(id, en)

@@ -228,3 +228,42 @@ private suspend fun downloadAndJoinParts(
     )
     return downloadToDownloads(context, tdClient, asFile)
 }
+
+/** Download every file in a folder and save one ZIP to Downloads. */
+suspend fun downloadFolderAsZip(
+    context: Context,
+    tdClient: TdClient,
+    folder: net.mangdev.mangdrive.data.DriveFolder,
+): String {
+    val files = mutableListOf<DriveFile>()
+    var cursor: Long? = null
+    do {
+        val page = tdClient.loadFilesPage(folder.chatId, "", cursor)
+        files += page.files
+        cursor = page.nextCursor
+    } while (cursor != null && files.size < 500)
+    if (files.isEmpty()) return "Folder kosong"
+    val zipFile = File(context.cacheDir, "zip/${folder.name}.zip")
+    withContext(Dispatchers.IO) {
+        zipFile.parentFile?.mkdirs()
+        java.util.zip.ZipOutputStream(zipFile.outputStream().buffered()).use { zip ->
+            for (file in files) {
+                val local = tdClient.downloadToLocal(file) ?: continue
+                zip.putNextEntry(java.util.zip.ZipEntry(file.name))
+                File(local).inputStream().use { it.copyTo(zip) }
+                zip.closeEntry()
+            }
+        }
+    }
+    return downloadToDownloads(
+        context, tdClient,
+        DriveFile(
+            id = "zip-${folder.chatId}", chatId = folder.chatId, messageId = 0,
+            name = zipFile.name, sizeBytes = zipFile.length(),
+            sizeLabel = "", dateLabel = "", dateEpoch = 0,
+            kind = net.mangdev.mangdrive.data.FileKind.ARCHIVE,
+            mimeType = "application/zip", localPath = zipFile.absolutePath,
+            folderName = folder.name,
+        ),
+    )
+}

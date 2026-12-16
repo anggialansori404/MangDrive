@@ -270,8 +270,9 @@ fun SyncScreen(
                         }
                     }
                     Text(
+                        net.mangdev.mangdrive.ui.components.t(
                         "Unggah saja · tiap ${mapping.intervalHours} jam" +
-                            if (mapping.wifiOnly) " · Wi-Fi saja" else "",
+                            if (mapping.wifiOnly) " · Wi-Fi saja" else ""),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -432,8 +433,9 @@ fun SyncScreen(
             title = { Text(net.mangdev.mangdrive.ui.components.t("Hapus mapping?")) },
             text = {
                 Text(
+                    net.mangdev.mangdrive.ui.components.t(
                     "${mapping.localLabel} → ${mapping.folderName} " +
-                        "tidak akan disinkronkan lagi. Berkas tidak dihapus.",
+                        "tidak akan disinkronkan lagi. Berkas tidak dihapus."),
                 )
             },
             confirmButton = {
