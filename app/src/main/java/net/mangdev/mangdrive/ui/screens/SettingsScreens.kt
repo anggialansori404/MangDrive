@@ -163,13 +163,13 @@ fun LainnyaScreen(
                 }
                 MenuRow(
                     Icons.Filled.SystemUpdate, net.mangdev.mangdrive.ui.components.t("Periksa pembaruan", "Check for updates"),
-                    "Versi terpasang 0.32.0 · OTA dari GitHub",
+                    "Versi terpasang 0.33.0 · OTA dari GitHub",
                 ) {
                     scope.launch {
                         val info = net.mangdev.mangdrive.data.OtaUpdate.check()
                         if (info == null) {
                             android.widget.Toast.makeText(
-                                context, net.mangdev.mangdrive.ui.components.tr("Sudah versi terbaru (0.32.0)"),
+                                context, net.mangdev.mangdrive.ui.components.tr("Sudah versi terbaru (0.33.0)"),
                                 android.widget.Toast.LENGTH_LONG,
                             ).show()
                         } else {
@@ -177,7 +177,7 @@ fun LainnyaScreen(
                         }
                     }
                 }
-                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 0.32.0 · lisensi GPL-3.0") {
+                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 0.33.0 · lisensi GPL-3.0") {
                     showAbout = true
                 }
             }
@@ -224,9 +224,10 @@ fun LainnyaScreen(
             text = {
                 Column {
                     Text(
+                        net.mangdev.mangdrive.ui.components.t(
                         "MangDrive ${info.version} (${info.commit}) tersedia. " +
                             "Versi terpasang " +
-                            net.mangdev.mangdrive.data.OtaUpdate.CURRENT_VERSION + ".",
+                            net.mangdev.mangdrive.data.OtaUpdate.CURRENT_VERSION + "."),
                     )
                     if (info.notes.isNotBlank()) {
                         Spacer(Modifier.height(12.dp))
@@ -327,7 +328,7 @@ fun LainnyaScreen(
                             )
                             Spacer(Modifier.height(8.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                MetaChip("v0.32.0")
+                                MetaChip("v0.33.0")
                                 MetaChip("GPL-3.0")
                             }
                         }
@@ -1071,8 +1072,9 @@ fun HistoryScreen(
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Text(
+                        net.mangdev.mangdrive.ui.components.t(
                         "Unggahan dan berkas yang disimpan dari Telegram " +
-                            "akan tercatat di sini.",
+                            "akan tercatat di sini."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -1152,8 +1154,9 @@ fun HistoryScreen(
             title = { Text(net.mangdev.mangdrive.ui.components.t("Hapus hasil unduhan?")) },
             text = {
                 Text(
+                    net.mangdev.mangdrive.ui.components.t(
                     "\"${entry.name}\" akan dihapus dari folder Download " +
-                        "beserta catatan riwayatnya.",
+                        "beserta catatan riwayatnya."),
                 )
             },
             confirmButton = {

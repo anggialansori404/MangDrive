@@ -120,8 +120,9 @@ fun MasukScreen(
                 }
                 Spacer(Modifier.height(16.dp))
                 Text(
+                    net.mangdev.mangdrive.ui.components.t(
                     "Pindai dari Telegram di perangkat lain:\n" +
-                        "Pengaturan → Perangkat → Hubungkan Perangkat Desktop",
+                        "Pengaturan → Perangkat → Hubungkan Perangkat Desktop"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -198,7 +199,7 @@ fun MasukScreen(
                                     databaseDirectory = File(context.filesDir, "tdlib").absolutePath,
                                     deviceModel = Build.MODEL ?: "Android",
                                     systemVersion = "Android ${Build.VERSION.RELEASE}",
-                                    appVersion = "0.32.0",
+                                    appVersion = "0.33.0",
                                 )
                             )
                             if (tdClient.authState.value == AuthState.WaitPhoneNumber) {
@@ -223,7 +224,7 @@ fun MasukScreen(
                                 databaseDirectory = File(context.filesDir, "tdlib").absolutePath,
                                 deviceModel = Build.MODEL ?: "Android",
                                 systemVersion = "Android ${Build.VERSION.RELEASE}",
-                                appVersion = "0.32.0",
+                                appVersion = "0.33.0",
                             )
                         )
                         tdClient.requestQrLogin()
