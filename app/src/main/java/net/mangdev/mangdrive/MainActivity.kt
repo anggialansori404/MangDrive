@@ -165,7 +165,7 @@ class MainActivity : ComponentActivity() {
                         databaseDirectory = File(filesDir, "tdlib").absolutePath,
                         deviceModel = Build.MODEL ?: "Android",
                         systemVersion = "Android ${Build.VERSION.RELEASE}",
-                        appVersion = "1.0.2",
+                        appVersion = "1.0.3",
                     )
                 )
             }

@@ -21,7 +21,7 @@ data class OtaInfo(
 )
 
 object OtaUpdate {
-    const val CURRENT_VERSION = "1.0.2"
+    const val CURRENT_VERSION = "1.0.3"
     private const val VERSION_URL =
         "https://github.com/anggialansori404/MangDrive/releases/download/debug/version.json"
     private const val RELEASE_BASE =
@@ -79,6 +79,7 @@ object OtaUpdate {
             runCatching {
                 val dir = File(context.cacheDir, "updates").apply { mkdirs() }
                 val dest = File(dir, info.apkName)
+                dest.delete()
                 val connection =
                     URL(RELEASE_BASE + info.apkName).openConnection() as HttpURLConnection
                 connection.connectTimeout = 15_000
@@ -101,6 +102,10 @@ object OtaUpdate {
                             }
                         }
                     }
+                }
+                if (total > 0 && dest.length() != total) {
+                    dest.delete()
+                    error("Unduhan tidak lengkap")
                 }
                 dest
             }.getOrNull()
