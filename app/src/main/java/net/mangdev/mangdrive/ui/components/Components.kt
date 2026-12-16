@@ -273,7 +273,7 @@ fun ProfileAvatar(
     if (photoPath != null) {
         coil.compose.AsyncImage(
             model = java.io.File(photoPath!!),
-            contentDescription = "Foto profil Telegram",
+            contentDescription = t("Foto profil Telegram"),
             contentScale = androidx.compose.ui.layout.ContentScale.Crop,
             modifier = modifier.size(size)
                 .clip(
@@ -414,6 +414,24 @@ private val EN_EXTRA = mapOf(
     "Riwayat dibersihkan" to "History cleared",
     "Cache dibersihkan" to "Cache cleared",
     "Berkas dihapus" to "File deleted",
+        "Versi terpasang" to "Installed version",
+        "Versi" to "Version", "lisensi" to "license",
+        "OTA dari GitHub" to "OTA from GitHub",
+        "Mengunggah" to "Uploading", "Mengunduh" to "Downloading",
+        "Selesai" to "Done", "Gagal:" to "Failed:",
+        "Unggah saja" to "Upload only", "tiap" to "every",
+        "jam" to "h", "Wi-Fi saja" to "Wi-Fi only",
+        "Sinkron otomatis ke" to "Auto sync to",
+        "Sinkron ke" to "Sync to",
+        "dari tautan ke" to "from link to",
+        "akan dihapus dari Telegram untuk semua pihak" to
+            "will be deleted from Telegram for everyone",
+        "akan dihapus dari folder Download beserta catatan riwayatnya" to
+            "will be deleted from the Download folder along with its history entry",
+        "transfer aktif" to "active transfers",
+        "Unggahan dan unduhan MangDrive" to "MangDrive uploads and downloads",
+        "Mengunggah ke MangDrive" to "Uploading to MangDrive",
+        "Mengunduh dari MangDrive" to "Downloading from MangDrive",
     "Folder dihapus" to "Folder deleted",
     "Favorit diperbarui" to "Favorites updated",
     "Batalkan" to "Cancel transfer",
@@ -654,6 +672,24 @@ fun tr(message: String): String {
         "Cache dibersihkan" to "Cache cleared",
         "Favorit diperbarui" to "Favorites updated",
         "Berkas dihapus" to "File deleted",
+        "Versi terpasang" to "Installed version",
+        "Versi" to "Version", "lisensi" to "license",
+        "OTA dari GitHub" to "OTA from GitHub",
+        "Mengunggah" to "Uploading", "Mengunduh" to "Downloading",
+        "Selesai" to "Done", "Gagal:" to "Failed:",
+        "Unggah saja" to "Upload only", "tiap" to "every",
+        "jam" to "h", "Wi-Fi saja" to "Wi-Fi only",
+        "Sinkron otomatis ke" to "Auto sync to",
+        "Sinkron ke" to "Sync to",
+        "dari tautan ke" to "from link to",
+        "akan dihapus dari Telegram untuk semua pihak" to
+            "will be deleted from Telegram for everyone",
+        "akan dihapus dari folder Download beserta catatan riwayatnya" to
+            "will be deleted from the Download folder along with its history entry",
+        "transfer aktif" to "active transfers",
+        "Unggahan dan unduhan MangDrive" to "MangDrive uploads and downloads",
+        "Mengunggah ke MangDrive" to "Uploading to MangDrive",
+        "Mengunduh dari MangDrive" to "Downloading from MangDrive",
         "Folder dihapus" to "Folder deleted",
     )
     for ((id, en) in swaps) out = out.replace(id, en)

@@ -199,7 +199,7 @@ private fun ActiveTransferCard(item: TransferItem, phase: Float, tdClient: TdCli
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            Icons.Filled.Close, contentDescription = "Batalkan",
+                            Icons.Filled.Close, contentDescription = net.mangdev.mangdrive.ui.components.t("Batalkan"),
                             tint = MaterialTheme.colorScheme.onErrorContainer,
                         )
                     }

@@ -85,7 +85,7 @@ fun PreviewScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = net.mangdev.mangdrive.ui.components.t("Kembali"))
             }
             Column(Modifier.weight(1f)) {
                 Text(
@@ -107,7 +107,7 @@ fun PreviewScreen(
                     ).show()
                 }
             }) {
-                Icon(Icons.Filled.Download, contentDescription = "Unduh")
+                Icon(Icons.Filled.Download, contentDescription = net.mangdev.mangdrive.ui.components.t("Unduh"))
             }
         }
 
@@ -263,7 +263,7 @@ private fun AudioPreview(file: DriveFile, local: File) {
                 contentDescription = null,
             )
             Spacer(Modifier.size(8.dp))
-            Text(if (playing) "Jeda" else "Putar")
+            Text(net.mangdev.mangdrive.ui.components.t(if (playing) "Jeda" else "Putar"))
         }
     }
 }
@@ -305,7 +305,7 @@ private fun PdfPreview(local: File) {
             if (bmp != null) {
                 Image(
                     bitmap = bmp.asImageBitmap(),
-                    contentDescription = "Halaman ${page + 1}",
+                    contentDescription = net.mangdev.mangdrive.ui.components.t("Halaman ${page + 1}"),
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize(),
                 )
@@ -557,7 +557,7 @@ private fun ExoVideoPreview(
                         speed = value
                         player.setPlaybackSpeed(value)
                     },
-                    label = { Text("${value}x") },
+                    label = { Text(net.mangdev.mangdrive.ui.components.t("${value}x")) },
                 )
             }
         }

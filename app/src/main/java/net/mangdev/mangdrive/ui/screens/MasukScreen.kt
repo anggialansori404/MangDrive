@@ -113,7 +113,7 @@ fun MasukScreen(
                     ) {
                         androidx.compose.foundation.Image(
                             bitmap = qrBitmap,
-                            contentDescription = "Kode QR masuk",
+                            contentDescription = net.mangdev.mangdrive.ui.components.t("Kode QR masuk"),
                             modifier = Modifier.padding(18.dp).size(240.dp),
                         )
                     }
@@ -198,7 +198,7 @@ fun MasukScreen(
                                     databaseDirectory = File(context.filesDir, "tdlib").absolutePath,
                                     deviceModel = Build.MODEL ?: "Android",
                                     systemVersion = "Android ${Build.VERSION.RELEASE}",
-                                    appVersion = "0.31.0",
+                                    appVersion = "0.32.0",
                                 )
                             )
                             if (tdClient.authState.value == AuthState.WaitPhoneNumber) {
@@ -223,7 +223,7 @@ fun MasukScreen(
                                 databaseDirectory = File(context.filesDir, "tdlib").absolutePath,
                                 deviceModel = Build.MODEL ?: "Android",
                                 systemVersion = "Android ${Build.VERSION.RELEASE}",
-                                appVersion = "0.31.0",
+                                appVersion = "0.32.0",
                             )
                         )
                         tdClient.requestQrLogin()
