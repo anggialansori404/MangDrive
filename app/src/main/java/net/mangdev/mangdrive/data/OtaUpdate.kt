@@ -1,0 +1,120 @@
+package net.mangdev.mangdrive.data
+
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import androidx.core.content.FileProvider
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+
+data class OtaInfo(
+    val version: String,
+    val commit: String,
+    val apkName: String,
+    val notes: String = "",
+)
+
+object OtaUpdate {
+    const val CURRENT_VERSION = "0.23.0"
+    private const val VERSION_URL =
+        "https://github.com/anggialansori404/MangDrive/releases/download/debug/version.json"
+    private const val RELEASE_BASE =
+        "https://github.com/anggialansori404/MangDrive/releases/download/debug/"
+
+    suspend fun check(): OtaInfo? = withContext(Dispatchers.IO) {
+        runCatching {
+            val connection = URL(VERSION_URL).openConnection() as HttpURLConnection
+            connection.connectTimeout = 10_000
+            connection.readTimeout = 10_000
+            connection.instanceFollowRedirects = true
+            val text = connection.inputStream.bufferedReader().readText()
+            val json = JSONObject(text)
+            val version = json.getString("version")
+            if (!isNewer(version, CURRENT_VERSION)) return@runCatching null
+            val abi = Build.SUPPORTED_ABIS.firstOrNull {
+                it in listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+            } ?: "arm64-v8a"
+            OtaInfo(
+                version = version,
+                commit = json.optString("commit"),
+                apkName = json.getString("apk").replace("ABI", abi),
+                notes = json.optString("notes"),
+            )
+        }.getOrNull()
+    }
+
+    private fun isNewer(candidate: String, current: String): Boolean {
+        val a = candidate.split(".").map { it.toIntOrNull() ?: 0 }
+        val b = current.split(".").map { it.toIntOrNull() ?: 0 }
+        for (i in 0 until maxOf(a.size, b.size)) {
+            val x = a.getOrElse(i) { 0 }
+            val y = b.getOrElse(i) { 0 }
+            if (x != y) return x > y
+        }
+        return false
+    }
+
+    /** Downloads the APK and opens the system installer. Returns error or null. */
+    suspend fun downloadAndInstall(
+        context: Context,
+        info: OtaInfo,
+        onProgress: (Float) -> Unit = {},
+    ): String? {
+        if (!context.packageManager.canRequestPackageInstalls()) {
+            context.startActivity(
+                Intent(
+                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:${context.packageName}"),
+                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+            return "Izinkan MangDrive memasang aplikasi, lalu periksa pembaruan lagi."
+        }
+        val apk = withContext(Dispatchers.IO) {
+            runCatching {
+                val dir = File(context.cacheDir, "updates").apply { mkdirs() }
+                val dest = File(dir, info.apkName)
+                val connection =
+                    URL(RELEASE_BASE + info.apkName).openConnection() as HttpURLConnection
+                connection.connectTimeout = 15_000
+                connection.readTimeout = 60_000
+                connection.instanceFollowRedirects = true
+                val total = connection.contentLengthLong
+                connection.inputStream.use { input ->
+                    dest.outputStream().use { output ->
+                        val buffer = ByteArray(64 * 1024)
+                        var done = 0L
+                        while (true) {
+                            val read = input.read(buffer)
+                            if (read < 0) break
+                            output.write(buffer, 0, read)
+                            done += read
+                            if (total > 0) {
+                                withContext(Dispatchers.Main) {
+                                    onProgress(done.toFloat() / total)
+                                }
+                            }
+                        }
+                    }
+                }
+                dest
+            }.getOrNull()
+        } ?: return "Gagal mengunduh pembaruan."
+        val uri = FileProvider.getUriForFile(
+            context, "${context.packageName}.fileprovider", apk,
+        )
+        context.startActivity(
+            Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "application/vnd.android.package-archive")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            },
+        )
+        return null
+    }
+}

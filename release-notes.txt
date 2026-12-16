@@ -1,0 +1,3 @@
+• Enkripsi client-side AES-256-GCM (.mangenc) + kata sandi di Lainnya
+• Video: Picture-in-Picture + subtitle .srt/.vtt pendamping
+• Bilingual Bahasa Indonesia / English (Tampilan → Bahasa)
