@@ -196,6 +196,7 @@ class RealTdClient : TdClient {
     override val transfers: StateFlow<List<TransferItem>> = _transfers.asStateFlow()
 
     /** fileId -> transfer id, for progress updates. */
+    private val chatTitles = mutableMapOf<Long, String>()
     private val transferByFileId = mutableMapOf<Int, String>()
 
     private fun upsertTransfer(item: TransferItem) {
@@ -296,6 +297,7 @@ class RealTdClient : TdClient {
                 photoFileId = chat.photo?.small?.id ?: 0,
             )
         }
+        folders.forEach { chatTitles[it.chatId] = it.name }
         return folders
     }
 
@@ -325,6 +327,7 @@ class RealTdClient : TdClient {
             messageId = message.id, fileId = fileId, sizeBytes = size,
             mimeType = mime, localPath = localPath, thumbnailFileId = thumbId,
             dateEpoch = date,
+            folderName = chatTitles[message.chatId] ?: "",
         )
         return when (val content = message.content) {
             is MessageDocument -> {

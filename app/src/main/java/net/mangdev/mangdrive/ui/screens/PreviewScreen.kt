@@ -11,6 +11,8 @@ import android.widget.MediaController
 import android.widget.Toast
 import android.widget.VideoView
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -534,8 +536,11 @@ private fun ExoVideoPreview(
             },
             modifier = Modifier.weight(1f).fillMaxWidth(),
         )
-        Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+        val inPip = (context as? android.app.Activity)
+            ?.isInPictureInPictureMode == true
+        if (!inPip) Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
