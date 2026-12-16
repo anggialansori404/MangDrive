@@ -9,6 +9,12 @@ from your phone with a Material 3 Expressive interface.
 > features, OTA self-update from GitHub releases. TDLib via the pinned
 > `dev.g000sha256:tdl-coroutines` artifact behind an internal seam.
 
+## Screenshots
+
+| Files | Folder | Transfers | More | Appearance |
+|---|---|---|---|---|
+| ![Files](docs/screenshots/berkas.png) | ![Folder](docs/screenshots/isi-folder.png) | ![Transfers](docs/screenshots/transfer.png) | ![More](docs/screenshots/lainnya.png) | ![Appearance](docs/screenshots/tampilan.png) |
+
 ## Features
 
 - **Login** — api_id/api_hash + phone + code + 2FA, QR login, session
