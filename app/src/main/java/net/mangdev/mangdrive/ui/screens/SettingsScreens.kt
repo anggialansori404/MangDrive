@@ -163,13 +163,13 @@ fun LainnyaScreen(
                 }
                 MenuRow(
                     Icons.Filled.SystemUpdate, net.mangdev.mangdrive.ui.components.t("Periksa pembaruan", "Check for updates"),
-                    "Versi terpasang 0.29.0 · OTA dari GitHub",
+                    "Versi terpasang 0.30.0 · OTA dari GitHub",
                 ) {
                     scope.launch {
                         val info = net.mangdev.mangdrive.data.OtaUpdate.check()
                         if (info == null) {
                             android.widget.Toast.makeText(
-                                context, net.mangdev.mangdrive.ui.components.tr("Sudah versi terbaru (0.29.0)"),
+                                context, net.mangdev.mangdrive.ui.components.tr("Sudah versi terbaru (0.30.0)"),
                                 android.widget.Toast.LENGTH_LONG,
                             ).show()
                         } else {
@@ -177,7 +177,7 @@ fun LainnyaScreen(
                         }
                     }
                 }
-                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 0.29.0 · lisensi GPL-3.0") {
+                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 0.30.0 · lisensi GPL-3.0") {
                     showAbout = true
                 }
             }
@@ -325,7 +325,7 @@ fun LainnyaScreen(
                             )
                             Spacer(Modifier.height(8.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                MetaChip("v0.29.0")
+                                MetaChip("v0.30.0")
                                 MetaChip("GPL-3.0")
                             }
                         }
@@ -348,7 +348,7 @@ fun LainnyaScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Text(
-                                label,
+                                net.mangdev.mangdrive.ui.components.t(label),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.weight(1f),
@@ -827,7 +827,7 @@ private fun SettingsCard(
                     Text(net.mangdev.mangdrive.ui.components.t(title), style = MaterialTheme.typography.titleMedium)
                     subtitle?.let {
                         Text(
-                            it, style = MaterialTheme.typography.bodySmall,
+                            net.mangdev.mangdrive.ui.components.t(it), style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -868,7 +868,7 @@ private fun ThemeSegment(
             )
             Spacer(Modifier.width(7.dp))
             Text(
-                label,
+                net.mangdev.mangdrive.ui.components.t(label),
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                 color = if (selected) MaterialTheme.colorScheme.onPrimary

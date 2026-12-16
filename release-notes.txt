@@ -1,1 +1,2 @@
-• Tombol demo di halaman masuk dihapus
+• Bilingual isi menu More (Storage, Appearance, History, Sync, Enkripsi, About)
+• Gesture back kembali ke menu sebelumnya

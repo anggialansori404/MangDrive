@@ -125,6 +125,18 @@ fun MangDriveApp(settingsRepository: SettingsRepository, tdClient: TdClient) {
         else -> route
     }
 
+    androidx.activity.compose.BackHandler(
+        enabled = effectiveRoute !is Route.Main && effectiveRoute != Route.Auth,
+    ) {
+        route = when (val r = effectiveRoute) {
+            is Route.Folder -> Route.Main(Destination.BERKAS)
+            is Route.Preview -> r.backTo
+            Route.Appearance, Route.Account, Route.History, Route.Sync ->
+                Route.Main(Destination.LAINNYA)
+            else -> Route.Main(Destination.BERKAS)
+        }
+    }
+
     MangDriveTheme(settings) {
       androidx.compose.runtime.CompositionLocalProvider(
         net.mangdev.mangdrive.ui.components.LocalIconShape provides settings.iconShape,

@@ -555,6 +555,27 @@ private val EN_AUDIT = mapOf(
     "Selesai · " to "Done · ",
     "arsip" to "archive", "dokumen" to "document", "foto" to "photo",
     "Tidak bisa menulis" to "Cannot write",
+    "Mapping ditambahkan" to "Mapping added",
+    "Terakhir: " to "Last: ",
+    "tidak akan disinkronkan lagi. Berkas tidak dihapus." to
+        "will no longer sync. Files are not deleted.",
+    "Cadangkan folder lokal ke folder Telegram (unggah saja). " to
+        "Back up a local folder to a Telegram folder (upload only). ",
+    "Berkas asli tetap aman di Telegram; membersihkan cache " to
+        "Original files stay safe in Telegram; clearing cache ",
+    "hanya menghapus salinan pratinjau di perangkat." to
+        "only deletes preview copies on the device.",
+    "Dipakai untuk mengenkripsi unggahan (.mangenc) " to
+        "Used to encrypt uploads (.mangenc) ",
+    "terenkripsi di perangkat (Android Keystore)." to
+        "encrypted on device (Android Keystore).",
+    "Sesi Telegram di perangkat ini akan diakhiri. " to
+        "The Telegram session on this device will be ended. ",
+    "Sesi tersimpan aman di perangkat ini. " to
+        "The session is stored safely on this device. ",
+    "untuk masuk dengan akun asli." to "to log in with a real account.",
+    "Belum terhubung ke Telegram. Keluar dari demo " to
+        "Not connected to Telegram. Exit demo ",
 )
 
 object Lang { @Volatile var current: String = "id" }
