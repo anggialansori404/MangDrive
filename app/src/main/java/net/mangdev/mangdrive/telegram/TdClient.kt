@@ -137,6 +137,9 @@ interface TdClient {
     /** Leave/delete a folder chat. Returns error or null. */
     suspend fun leaveFolder(chatId: Long): String?
 
+    /** Show queued entries for a bulk download before they start. */
+    fun queueDownloads(files: List<net.mangdev.mangdrive.data.DriveFile>)
+
     suspend fun cancelTransfer(fileId: Int)
     suspend fun setTransferPaused(fileId: Int, paused: Boolean)
 }

@@ -450,12 +450,13 @@ class RealTdClient : TdClient {
         if (file.localPath.isNotBlank() && java.io.File(file.localPath).exists()) {
             return file.localPath
         }
+        _transfers.value = _transfers.value.filterNot { it.id == "queue-${file.fileId}" }
         val transferId = "down-${file.fileId}-${System.currentTimeMillis()}"
         transferByFileId[file.fileId] = transferId
         upsertTransfer(TransferItem(
             id = transferId, name = file.name,
             detail = "Mengunduh · " + formatBytes(file.sizeBytes),
-            progress = 0f, state = TransferState.ACTIVE, upload = false,
+            progress = 0f, state = TransferState.ACTIVE, upload = false, fileId = file.fileId,
         ))
         val result = client.downloadFile(
             fileId = file.fileId, priority = 32, offset = 0, limit = 0,
@@ -575,6 +576,19 @@ class RealTdClient : TdClient {
         return if (result is TdlResult.Failure) {
             "Gagal menghapus folder (${result.code}): ${result.message}"
         } else null
+    }
+
+    override fun queueDownloads(files: List<DriveFile>) {
+        val queued = files.map { file ->
+            TransferItem(
+                id = "queue-${file.fileId}", name = file.name,
+                detail = "Mengantre · " + formatBytes(file.sizeBytes),
+                progress = 0f, state = TransferState.QUEUED, upload = false,
+                fileId = file.fileId,
+            )
+        }
+        val ids = queued.map { it.id }.toSet()
+        _transfers.value = queued + _transfers.value.filter { it.id !in ids }
     }
 
     override suspend fun cancelTransfer(fileId: Int) {

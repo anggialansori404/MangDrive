@@ -1,3 +1,2 @@
-• MangDrive 1.0.0 — rilis stabil pertama
-• Telegram sebagai cloud storage: folder, unggah, unduh, ZIP, enkripsi, sinkron folder
-• Bilingual Indonesia/English
+• Fix pause/cancel transfer
+• Antrean bulk download tampil semua di Transfers

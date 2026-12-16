@@ -588,6 +588,7 @@ fun FolderScreen(
                         Toast.makeText(context, net.mangdev.mangdrive.ui.components.tr("Mode demo."), Toast.LENGTH_LONG).show()
                     } else scope.launch {
                         val targets = selectedFiles.toList()
+                        tdClient.queueDownloads(targets)
                         downloadProgress = 0 to targets.size
                         val done = java.util.concurrent.atomic.AtomicInteger(0)
                         val semaphore = kotlinx.coroutines.sync.Semaphore(3)
