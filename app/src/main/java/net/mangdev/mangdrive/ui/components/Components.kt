@@ -450,3 +450,68 @@ private val EN_EXTRA = mapOf(
 @androidx.compose.runtime.Composable
 fun t(id: String): String =
     if (LocalLanguage.current == "en") EN_STRINGS[id] ?: EN_EXTRA[id] ?: id else id
+
+object Lang { @Volatile var current: String = "id" }
+
+/** Non-composable translation for toasts/notifications. */
+fun tr(message: String): String {
+    if (Lang.current != "en") return message
+    EN_STRINGS[message]?.let { return it }
+    EN_EXTRA[message]?.let { return it }
+    var out = message
+    val swaps = listOf(
+        "berkas dihapus" to "files deleted",
+        "berkas dipindah ke" to "files moved to",
+        "berkas tersimpan di Download" to "files saved to Download",
+        "berkas selesai" to "files done",
+        "dari" to "of",
+        "Dipindah ke" to "Moved to",
+        "Disalin ke" to "Copied to",
+        "Gagal mengunduh" to "Failed to download",
+        "Gagal menghapus berkas" to "Failed to delete file",
+        "Gagal menyimpan:" to "Failed to save:",
+        "Gagal ekstrak:" to "Failed to extract:",
+        "Gagal membaca" to "Failed to read",
+        "Diekstrak ke" to "Extracted to",
+        "Mode demo." to "Demo mode.",
+        "Mode demo:" to "Demo mode:",
+        "unduhan asli setelah login." to "real downloads after login.",
+        "Tersimpan di" to "Saved to",
+        "tersimpan di" to "saved to",
+        "Unggahan selesai" to "Upload complete",
+        "Unduhan selesai" to "Download complete",
+        "Sinkron selesai" to "Sync complete",
+        "berkas baru" to "new files",
+        "sudah sama" to "already identical",
+        "tidak ditimpa" to "not overwritten",
+        "Konflik:" to "Conflicts:",
+        "Lewati:" to "Skipped:",
+        "Unggah:" to "Upload:",
+        "Nama diganti, muat ulang folder" to "Renamed, reload the folder",
+        "Nama folder diganti" to "Folder renamed",
+        "Folder dibuat" to "Folder created",
+        "Kata sandi disimpan" to "Passphrase saved",
+        "Proxy disimpan" to "Proxy saved",
+        "Proxy dimatikan" to "Proxy disabled",
+        "Sudah versi terbaru" to "Already on the latest version",
+        "Pembaruan tersedia:" to "Update available:",
+        "Gagal memeriksa pembaruan" to "Failed to check for updates",
+        "Izinkan instalasi dari MangDrive dulu" to
+            "Allow installs from MangDrive first",
+        "Berkas tidak ditemukan" to "File not found",
+        "Bagian berkas tidak ditemukan" to "File parts not found",
+        "Folder tujuan tidak ditemukan" to "Destination folder not found",
+        "Atur kata sandi enkripsi di Lainnya dulu" to
+            "Set the encryption passphrase in More first",
+        "Kata sandi salah atau berkas rusak" to
+            "Wrong passphrase or corrupted file",
+        "Hasil unduhan dihapus" to "Downloaded file deleted",
+        "Riwayat dibersihkan" to "History cleared",
+        "Cache dibersihkan" to "Cache cleared",
+        "Favorit diperbarui" to "Favorites updated",
+        "Berkas dihapus" to "File deleted",
+        "Folder dihapus" to "Folder deleted",
+    )
+    for ((id, en) in swaps) out = out.replace(id, en)
+    return out
+}

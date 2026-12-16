@@ -163,13 +163,13 @@ fun LainnyaScreen(
                 }
                 MenuRow(
                     Icons.Filled.SystemUpdate, net.mangdev.mangdrive.ui.components.t("Periksa pembaruan", "Check for updates"),
-                    "Versi terpasang 0.25.0 · OTA dari GitHub",
+                    "Versi terpasang 0.26.0 · OTA dari GitHub",
                 ) {
                     scope.launch {
                         val info = net.mangdev.mangdrive.data.OtaUpdate.check()
                         if (info == null) {
                             android.widget.Toast.makeText(
-                                context, "Sudah versi terbaru (0.25.0)",
+                                context, net.mangdev.mangdrive.ui.components.tr("Sudah versi terbaru (0.26.0)"),
                                 android.widget.Toast.LENGTH_LONG,
                             ).show()
                         } else {
@@ -177,7 +177,7 @@ fun LainnyaScreen(
                         }
                     }
                 }
-                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 0.25.0 · lisensi GPL-3.0") {
+                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 0.26.0 · lisensi GPL-3.0") {
                     showAbout = true
                 }
             }
@@ -204,7 +204,7 @@ fun LainnyaScreen(
                         context.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
                     }
                     android.widget.Toast.makeText(
-                        context, "Cache dibersihkan", android.widget.Toast.LENGTH_SHORT,
+                        context, net.mangdev.mangdrive.ui.components.tr("Cache dibersihkan"), android.widget.Toast.LENGTH_SHORT,
                     ).show()
                 }) { Text(net.mangdev.mangdrive.ui.components.t("Bersihkan cache")) }
             },
@@ -251,7 +251,7 @@ fun LainnyaScreen(
                         otaProgress = null
                         if (error != null) {
                             android.widget.Toast.makeText(
-                                context, error, android.widget.Toast.LENGTH_LONG,
+                                context, net.mangdev.mangdrive.ui.components.tr(error, android.widget.Toast.LENGTH_LONG),
                             ).show()
                         }
                     }
@@ -325,7 +325,7 @@ fun LainnyaScreen(
                             )
                             Spacer(Modifier.height(8.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                MetaChip("v0.25.0")
+                                MetaChip("v0.26.0")
                                 MetaChip("GPL-3.0")
                             }
                         }
@@ -418,7 +418,7 @@ fun LainnyaScreen(
                         net.mangdev.mangdrive.telegram.CredentialStore(context)
                             .savePassphrase(passphrase)
                         android.widget.Toast.makeText(
-                            context, "Kata sandi tersimpan",
+                            context, net.mangdev.mangdrive.ui.components.tr("Kata sandi tersimpan"),
                             android.widget.Toast.LENGTH_LONG,
                         ).show()
                     }
@@ -489,7 +489,7 @@ fun LainnyaScreen(
                             username, password,
                         )
                         android.widget.Toast.makeText(
-                            context, error ?: "Proxy aktif", android.widget.Toast.LENGTH_LONG,
+                            context, net.mangdev.mangdrive.ui.components.tr(error ?: "Proxy aktif", android.widget.Toast.LENGTH_LONG),
                         ).show()
                     }
                 }) { Text(net.mangdev.mangdrive.ui.components.t("Aktifkan")) }
@@ -501,7 +501,7 @@ fun LainnyaScreen(
                         scope.launch {
                             val error = tdClient.disableProxy()
                             android.widget.Toast.makeText(
-                                context, error ?: "Proxy dimatikan",
+                                context, net.mangdev.mangdrive.ui.components.tr(error ?: "Proxy dimatikan"),
                                 android.widget.Toast.LENGTH_LONG,
                             ).show()
                         }
@@ -1164,7 +1164,7 @@ fun HistoryScreen(
                         if (ok) settingsRepository.removeHistory(entry)
                         android.widget.Toast.makeText(
                             context,
-                            if (ok) "Hasil unduhan dihapus"
+                            net.mangdev.mangdrive.ui.components.tr(if (ok) "Hasil unduhan dihapus"),
                             else "Gagal menghapus berkas",
                             android.widget.Toast.LENGTH_LONG,
                         ).show()

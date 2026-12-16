@@ -102,7 +102,7 @@ fun PreviewScreen(
                 scope.launch {
                     Toast.makeText(
                         context,
-                        downloadToDownloads(context, tdClient, file),
+                        net.mangdev.mangdrive.ui.components.tr(downloadToDownloads(context, tdClient, file)),
                         Toast.LENGTH_LONG,
                     ).show()
                 }
@@ -160,7 +160,7 @@ fun PreviewScreen(
                         scope.launch {
                             Toast.makeText(
                                 context,
-                                downloadToDownloads(context, tdClient, file),
+                                net.mangdev.mangdrive.ui.components.tr(downloadToDownloads(context, tdClient, file)),
                                 Toast.LENGTH_LONG,
                             ).show()
                         }
@@ -441,7 +441,7 @@ private fun ZipPreview(file: DriveFile, local: File) {
                             "Diekstrak ke Download/${destDir.name}"
                         }.getOrElse { "Gagal ekstrak: ${it.message}" }
                     }
-                    Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, net.mangdev.mangdrive.ui.components.tr(message), Toast.LENGTH_LONG).show()
                 }
             },
             modifier = Modifier.fillMaxWidth(),

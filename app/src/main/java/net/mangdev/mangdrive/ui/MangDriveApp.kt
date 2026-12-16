@@ -128,7 +128,7 @@ fun MangDriveApp(settingsRepository: SettingsRepository, tdClient: TdClient) {
     MangDriveTheme(settings) {
       androidx.compose.runtime.CompositionLocalProvider(
         net.mangdev.mangdrive.ui.components.LocalIconShape provides settings.iconShape,
-            net.mangdev.mangdrive.ui.components.LocalLanguage provides settings.language,
+            net.mangdev.mangdrive.ui.components.LocalLanguage provides settings.language.also { net.mangdev.mangdrive.ui.components.Lang.current = it },
       ) {
         Surface(
             color = MaterialTheme.colorScheme.background,
@@ -410,7 +410,7 @@ private fun UploadSheet(
     }
 
     fun toast(message: String) =
-        android.widget.Toast.makeText(context, message, android.widget.Toast.LENGTH_LONG).show()
+        android.widget.Toast.makeText(context, net.mangdev.mangdrive.ui.components.tr(message), android.widget.Toast.LENGTH_LONG).show()
 
     suspend fun resolveTargetChatId(): Long? {
         chosenTarget?.chatId?.takeIf { it != 0L }?.let { return it }

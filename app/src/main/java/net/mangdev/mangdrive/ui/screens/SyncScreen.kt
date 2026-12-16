@@ -103,7 +103,7 @@ fun SyncScreen(
     }
 
     fun toast(message: String) =
-        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+        Toast.makeText(context, net.mangdev.mangdrive.ui.components.tr(message), Toast.LENGTH_LONG).show()
 
     suspend fun buildPlan(mapping: SyncMapping): SyncPlan {
         val local = withContext(Dispatchers.IO) {
