@@ -42,7 +42,18 @@ jobs:
 
       # Split per ABI (armeabi-v7a / arm64-v8a / x86_64), no universal APK —
       # configured in app/build.gradle.kts for every build type.
+      - name: Decode release keystore
+        if: env.RELEASE_KEYSTORE_B64 != ''
+        env:
+          RELEASE_KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_B64 }}
+        run: echo "$RELEASE_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+
       - name: Build release APKs
+        env:
+          RELEASE_KEYSTORE_PATH: ${{ runner.temp }}/release.keystore
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: mangdrive
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: ./gradlew assembleRelease --stacktrace
 
       - name: Rename APKs per ABI
@@ -50,7 +61,7 @@ jobs:
           cd app/build/outputs/apk/release
           for f in *.apk; do
             abi=$(echo "$f" | sed -E 's/.*-(armeabi-v7a|arm64-v8a|x86_64)-.*/\1/')
-            mv "$f" "MangDrive-0.33.0-${GITHUB_SHA::7}-$abi-release.apk"
+            mv "$f" "MangDrive-0.34.0-${GITHUB_SHA::7}-$abi-release.apk"
           done
           ls -la
 
