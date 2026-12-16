@@ -163,13 +163,13 @@ fun LainnyaScreen(
                 }
                 MenuRow(
                     Icons.Filled.SystemUpdate, net.mangdev.mangdrive.ui.components.t("Periksa pembaruan", "Check for updates"),
-                    "Versi terpasang 0.23.0 · OTA dari GitHub",
+                    "Versi terpasang 0.24.0 · OTA dari GitHub",
                 ) {
                     scope.launch {
                         val info = net.mangdev.mangdrive.data.OtaUpdate.check()
                         if (info == null) {
                             android.widget.Toast.makeText(
-                                context, "Sudah versi terbaru (0.23.0)",
+                                context, "Sudah versi terbaru (0.24.0)",
                                 android.widget.Toast.LENGTH_LONG,
                             ).show()
                         } else {
@@ -177,7 +177,7 @@ fun LainnyaScreen(
                         }
                     }
                 }
-                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 0.23.0 · lisensi GPL-3.0") {
+                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 0.24.0 · lisensi GPL-3.0") {
                     showAbout = true
                 }
             }
@@ -189,7 +189,7 @@ fun LainnyaScreen(
         }
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { showCache = false },
-            title = { Text("Penyimpanan & cache") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Penyimpanan & cache")) },
             text = {
                 Text(
                     "Cache pratinjau: ${net.mangdev.mangdrive.data.formatBytes(cacheBytes)}. " +
@@ -206,19 +206,19 @@ fun LainnyaScreen(
                     android.widget.Toast.makeText(
                         context, "Cache dibersihkan", android.widget.Toast.LENGTH_SHORT,
                     ).show()
-                }) { Text("Bersihkan cache") }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Bersihkan cache")) }
             },
             dismissButton = {
                 androidx.compose.material3.TextButton(
                     onClick = { showCache = false },
-                ) { Text("Batal") }
+                ) { Text(net.mangdev.mangdrive.ui.components.t("Batal")) }
             },
         )
     }
     otaInfo?.let { info ->
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { otaInfo = null },
-            title = { Text("Pembaruan tersedia") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Pembaruan tersedia")) },
             text = {
                 Column {
                     Text(
@@ -229,7 +229,7 @@ fun LainnyaScreen(
                     if (info.notes.isNotBlank()) {
                         Spacer(Modifier.height(12.dp))
                         Text(
-                            "Perubahan:",
+                            net.mangdev.mangdrive.ui.components.t("Perubahan:"),
                             style = MaterialTheme.typography.labelLarge,
                         )
                         Spacer(Modifier.height(4.dp))
@@ -255,19 +255,19 @@ fun LainnyaScreen(
                             ).show()
                         }
                     }
-                }) { Text("Unduh") }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Unduh")) }
             },
             dismissButton = {
                 androidx.compose.material3.TextButton(
                     onClick = { otaInfo = null },
-                ) { Text("Nanti") }
+                ) { Text(net.mangdev.mangdrive.ui.components.t("Nanti")) }
             },
         )
     }
     otaProgress?.let { progress ->
         androidx.compose.material3.AlertDialog(
             onDismissRequest = {},
-            title = { Text("Mengunduh pembaruan") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Mengunduh pembaruan")) },
             text = {
                 Column {
                     net.mangdev.mangdrive.ui.components.WavyProgress(
@@ -314,18 +314,18 @@ fun LainnyaScreen(
                         Spacer(Modifier.width(16.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
-                                "MangDrive",
+                                net.mangdev.mangdrive.ui.components.t("MangDrive"),
                                 style = MaterialTheme.typography.headlineSmall,
                                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                             )
                             Text(
-                                "Cloud storage pribadi di atas Telegram",
+                                net.mangdev.mangdrive.ui.components.t("Cloud storage pribadi di atas Telegram"),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             Spacer(Modifier.height(8.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                MetaChip("v0.23.0")
+                                MetaChip("v0.24.0")
                                 MetaChip("GPL-3.0")
                             }
                         }
@@ -369,7 +369,7 @@ fun LainnyaScreen(
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(
-                            "Bukan aplikasi resmi Telegram.",
+                            net.mangdev.mangdrive.ui.components.t("Bukan aplikasi resmi Telegram."),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -381,7 +381,7 @@ fun LainnyaScreen(
             confirmButton = {
                 androidx.compose.material3.TextButton(
                     onClick = { showAbout = false },
-                ) { Text("Tutup") }
+                ) { Text(net.mangdev.mangdrive.ui.components.t("Tutup")) }
             },
         )
     }
@@ -390,7 +390,7 @@ fun LainnyaScreen(
         var passphrase by remember { mutableStateOf("") }
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { showPassphrase = false },
-            title = { Text("Kata sandi enkripsi") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Kata sandi enkripsi")) },
             text = {
                 Column {
                     Text(
@@ -404,7 +404,7 @@ fun LainnyaScreen(
                     androidx.compose.material3.OutlinedTextField(
                         value = passphrase,
                         onValueChange = { passphrase = it },
-                        label = { Text("Kata sandi") },
+                        label = { Text(net.mangdev.mangdrive.ui.components.t("Kata sandi")) },
                         visualTransformation = androidx.compose.ui.text.input
                             .PasswordVisualTransformation(),
                         singleLine = true,
@@ -423,12 +423,12 @@ fun LainnyaScreen(
                         ).show()
                     }
                     showPassphrase = false
-                }) { Text("Simpan") }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Simpan")) }
             },
             dismissButton = {
                 androidx.compose.material3.TextButton(
                     onClick = { showPassphrase = false },
-                ) { Text("Batal") }
+                ) { Text(net.mangdev.mangdrive.ui.components.t("Batal")) }
             },
         )
     }
@@ -450,7 +450,7 @@ fun LainnyaScreen(
         }
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { showProxy = false },
-            title = { Text("Proxy Telegram") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Proxy Telegram")) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -458,25 +458,25 @@ fun LainnyaScreen(
                             androidx.compose.material3.FilterChip(
                                 selected = type == label,
                                 onClick = { type = label },
-                                label = { Text(label) },
+                                label = { Text(net.mangdev.mangdrive.ui.components.t(label)) },
                             )
                         }
                     }
                     androidx.compose.material3.OutlinedTextField(
                         value = server, onValueChange = { server = it },
-                        label = { Text("Server") }, singleLine = true,
+                        label = { Text(net.mangdev.mangdrive.ui.components.t("Server")) }, singleLine = true,
                     )
                     androidx.compose.material3.OutlinedTextField(
                         value = port, onValueChange = { port = it.filter(Char::isDigit) },
-                        label = { Text("Port") }, singleLine = true,
+                        label = { Text(net.mangdev.mangdrive.ui.components.t("Port")) }, singleLine = true,
                     )
                     androidx.compose.material3.OutlinedTextField(
                         value = username, onValueChange = { username = it },
-                        label = { Text("Username (opsional)") }, singleLine = true,
+                        label = { Text(net.mangdev.mangdrive.ui.components.t("Username (opsional)")) }, singleLine = true,
                     )
                     androidx.compose.material3.OutlinedTextField(
                         value = password, onValueChange = { password = it },
-                        label = { Text("Password (opsional)") }, singleLine = true,
+                        label = { Text(net.mangdev.mangdrive.ui.components.t("Password (opsional)")) }, singleLine = true,
                     )
                 }
             },
@@ -492,7 +492,7 @@ fun LainnyaScreen(
                             context, error ?: "Proxy aktif", android.widget.Toast.LENGTH_LONG,
                         ).show()
                     }
-                }) { Text("Aktifkan") }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Aktifkan")) }
             },
             dismissButton = {
                 Row {
@@ -505,10 +505,10 @@ fun LainnyaScreen(
                                 android.widget.Toast.LENGTH_LONG,
                             ).show()
                         }
-                    }) { Text("Matikan") }
+                    }) { Text(net.mangdev.mangdrive.ui.components.t("Matikan")) }
                     androidx.compose.material3.TextButton(
                         onClick = { showProxy = false },
-                    ) { Text("Batal") }
+                    ) { Text(net.mangdev.mangdrive.ui.components.t("Batal")) }
                 }
             },
         )
@@ -529,7 +529,7 @@ private fun MenuRow(icon: ImageVector, title: String, subtitle: String, onClick:
             ScallopIcon(icon, size = 50.dp)
             Spacer(Modifier.width(15.dp))
             Column(Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleSmall)
+                Text(net.mangdev.mangdrive.ui.components.t(title), style = MaterialTheme.typography.titleSmall)
                 Text(
                     subtitle, style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -579,12 +579,12 @@ fun TampilanScreen(
                     androidx.compose.material3.FilterChip(
                         selected = settings.language == "id",
                         onClick = { onLanguage("id") },
-                        label = { Text("Bahasa Indonesia") },
+                        label = { Text(net.mangdev.mangdrive.ui.components.t("Bahasa Indonesia")) },
                     )
                     androidx.compose.material3.FilterChip(
                         selected = settings.language == "en",
                         onClick = { onLanguage("en") },
-                        label = { Text("English") },
+                        label = { Text(net.mangdev.mangdrive.ui.components.t("English")) },
                     )
                 }
             }
@@ -824,7 +824,7 @@ private fun SettingsCard(
                 ScallopIcon(icon, size = 50.dp)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(title, style = MaterialTheme.typography.titleMedium)
+                    Text(net.mangdev.mangdrive.ui.components.t(title), style = MaterialTheme.typography.titleMedium)
                     subtitle?.let {
                         Text(
                             it, style = MaterialTheme.typography.bodySmall,
@@ -887,7 +887,7 @@ private fun SwitchRow(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleSmall)
+            Text(net.mangdev.mangdrive.ui.components.t(title), style = MaterialTheme.typography.titleSmall)
             Text(
                 subtitle, style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -983,7 +983,7 @@ fun AccountScreen(
     if (confirmLogout) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmLogout = false },
-            title = { Text("Keluar?") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Keluar?")) },
             text = {
                 Text(
                     if (demoMode) "Keluar dari mode demo?"
@@ -998,12 +998,12 @@ fun AccountScreen(
                         if (!demoMode) tdClient.logOut()
                         onLoggedOut()
                     }
-                }) { Text("Keluar") }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Keluar")) }
             },
             dismissButton = {
                 androidx.compose.material3.TextButton(
                     onClick = { confirmLogout = false },
-                ) { Text("Batal") }
+                ) { Text(net.mangdev.mangdrive.ui.components.t("Batal")) }
             },
         )
     }
@@ -1035,13 +1035,13 @@ fun HistoryScreen(
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
                 }
                 Text(
-                    "Riwayat", style = MaterialTheme.typography.headlineSmall,
+                    net.mangdev.mangdrive.ui.components.t("Riwayat"), style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.weight(1f),
                 )
                 if (entries.isNotEmpty()) {
                     androidx.compose.material3.TextButton(onClick = {
                         scope.launch { settingsRepository.clearHistory() }
-                    }) { Text("Bersihkan") }
+                    }) { Text(net.mangdev.mangdrive.ui.components.t("Bersihkan")) }
                 }
             }
         }
@@ -1051,7 +1051,7 @@ fun HistoryScreen(
                     androidx.compose.material3.FilterChip(
                         selected = filter == label,
                         onClick = { filter = label },
-                        label = { Text(label, maxLines = 1, softWrap = false) },
+                        label = { Text(net.mangdev.mangdrive.ui.components.t(label), maxLines = 1, softWrap = false) },
                     )
                 }
             }
@@ -1065,7 +1065,7 @@ fun HistoryScreen(
                     Mang(MangPose.SLEEP, modifier = Modifier.size(110.dp))
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        "Belum ada riwayat",
+                        net.mangdev.mangdrive.ui.components.t("Belum ada riwayat"),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Text(
@@ -1147,7 +1147,7 @@ fun HistoryScreen(
         val context = androidx.compose.ui.platform.LocalContext.current
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { deleteTarget = null },
-            title = { Text("Hapus hasil unduhan?") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Hapus hasil unduhan?")) },
             text = {
                 Text(
                     "\"${entry.name}\" akan dihapus dari folder Download " +
@@ -1169,12 +1169,12 @@ fun HistoryScreen(
                             android.widget.Toast.LENGTH_LONG,
                         ).show()
                     }
-                }) { Text("Hapus") }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Hapus")) }
             },
             dismissButton = {
                 androidx.compose.material3.TextButton(
                     onClick = { deleteTarget = null },
-                ) { Text("Batal") }
+                ) { Text(net.mangdev.mangdrive.ui.components.t("Batal")) }
             },
         )
     }

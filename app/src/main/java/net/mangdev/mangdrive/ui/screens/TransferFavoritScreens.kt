@@ -119,7 +119,7 @@ fun TransferScreen(
                     Mang(MangPose.SLEEP, modifier = Modifier.size(120.dp))
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        "Belum ada transfer. Unggah atau unduh berkas untuk mulai.",
+                        net.mangdev.mangdrive.ui.components.t("Belum ada transfer. Unggah atau unduh berkas untuk mulai."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -335,7 +335,7 @@ fun FavoritScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            "Favorit",
+            net.mangdev.mangdrive.ui.components.t("Favorit"),
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.align(Alignment.Start),
         )
@@ -358,7 +358,7 @@ fun FavoritScreen(
         Text("Belum ada favorit", style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Tandai berkas dengan hati supaya cepat ditemukan di sini. Mang menunggu.",
+            net.mangdev.mangdrive.ui.components.t("Tandai berkas dengan hati supaya cepat ditemukan di sini. Mang menunggu."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -368,7 +368,7 @@ fun FavoritScreen(
         Button(onClick = onExplore, modifier = Modifier.height(54.dp)) {
             Icon(Icons.Filled.Folder, contentDescription = null)
             Spacer(Modifier.width(9.dp))
-            Text("Jelajahi berkas")
+            Text(net.mangdev.mangdrive.ui.components.t("Jelajahi berkas"))
         }
         Spacer(Modifier.weight(1.2f))
     }

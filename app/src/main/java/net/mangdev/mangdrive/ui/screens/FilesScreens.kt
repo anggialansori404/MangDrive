@@ -133,7 +133,7 @@ fun BerkasScreen(
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "MangDrive",
+                    net.mangdev.mangdrive.ui.components.t("MangDrive"),
                     style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.weight(1f),
                 )
@@ -218,7 +218,7 @@ private fun ContainedSearchBar(query: String, onQuery: (String) -> Unit) {
         Box(Modifier.weight(1f)) {
             if (query.isEmpty()) {
                 Text(
-                    "Cari berkas atau folder…",
+                    net.mangdev.mangdrive.ui.components.t("Cari berkas atau folder…"),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -251,7 +251,7 @@ private fun StorageSummaryCard(summary: String, filesLabel: String, foldersLabel
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    "Penyimpanan Telegram",
+                    net.mangdev.mangdrive.ui.components.t("Penyimpanan Telegram"),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1, softWrap = false,
                 )
@@ -334,12 +334,12 @@ private fun FolderRow(
                     onDismissRequest = { menuOpen = false },
                 ) {
                     androidx.compose.material3.DropdownMenuItem(
-                        text = { Text("Ganti nama") },
+                        text = { Text(net.mangdev.mangdrive.ui.components.t("Ganti nama")) },
                         onClick = { menuOpen = false; renameOpen = true },
                     )
                     if (!folder.pinned) {
                         androidx.compose.material3.DropdownMenuItem(
-                            text = { Text("Hapus folder (keluar chat)") },
+                            text = { Text(net.mangdev.mangdrive.ui.components.t("Hapus folder (keluar chat)")) },
                             onClick = { menuOpen = false; deleteOpen = true },
                         )
                     }
@@ -359,7 +359,7 @@ private fun FolderRow(
     if (deleteOpen) {
         AlertDialog(
             onDismissRequest = { deleteOpen = false },
-            title = { Text("Hapus folder?") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Hapus folder?")) },
             text = {
                 Text(
                     "Anda akan keluar dari chat \"${folder.name}\". " +
@@ -380,10 +380,10 @@ private fun FolderRow(
                         ).show()
                         if (error == null) onChanged()
                     }
-                }) { Text("Hapus") }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Hapus")) }
             },
             dismissButton = {
-                TextButton(onClick = { deleteOpen = false }) { Text("Batal") }
+                TextButton(onClick = { deleteOpen = false }) { Text(net.mangdev.mangdrive.ui.components.t("Batal")) }
             },
         )
     }
@@ -391,11 +391,11 @@ private fun FolderRow(
         var name by remember { mutableStateOf(folder.name) }
         AlertDialog(
             onDismissRequest = { renameOpen = false },
-            title = { Text("Ganti nama folder") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Ganti nama folder")) },
             text = {
                 androidx.compose.material3.OutlinedTextField(
                     value = name, onValueChange = { name = it },
-                    label = { Text("Nama folder") }, singleLine = true,
+                    label = { Text(net.mangdev.mangdrive.ui.components.t("Nama folder")) }, singleLine = true,
                 )
             },
             confirmButton = {
@@ -412,7 +412,7 @@ private fun FolderRow(
                         ).show()
                         if (error == null) onChanged()
                     }
-                }) { Text("Simpan") }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Simpan")) }
             },
             dismissButton = {
                 TextButton(onClick = { renameOpen = false }) { Text("Batal", maxLines = 1, softWrap = false) }
@@ -623,7 +623,7 @@ fun FolderScreen(
                     Mang(MangPose.SLEEP, modifier = Modifier.size(110.dp))
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        "Belum ada berkas di sini. Unggah lewat tombol +.",
+                        net.mangdev.mangdrive.ui.components.t("Belum ada berkas di sini. Unggah lewat tombol +."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -730,7 +730,7 @@ fun FolderScreen(
     downloadProgress?.let { (doneCount, totalCount) ->
         AlertDialog(
             onDismissRequest = { downloadProgress = null },
-            title = { Text("Mengunduh berkas") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Mengunduh berkas")) },
             text = {
                 Column {
                     net.mangdev.mangdrive.ui.components.WavyProgress(
@@ -748,7 +748,7 @@ fun FolderScreen(
             },
             confirmButton = {
                 TextButton(onClick = { downloadProgress = null }) {
-                    Text("Sembunyikan")
+                    Text(net.mangdev.mangdrive.ui.components.t("Sembunyikan"))
                 }
             },
         )
@@ -763,7 +763,7 @@ fun FolderScreen(
             title = { Text("Pindah ${selectedIds.size} berkas ke") },
             text = {
                 Column {
-                    if (targetFolders.isEmpty()) Text("Memuat folder…")
+                    if (targetFolders.isEmpty()) Text(net.mangdev.mangdrive.ui.components.t("Memuat folder…"))
                     targetFolders.forEach { target ->
                         TextButton(onClick = {
                             bulkMove = false
@@ -1101,7 +1101,7 @@ fun FileDetailSheet(
     if (busy) {
         AlertDialog(
             onDismissRequest = { busy = false },
-            title = { Text("Mengunduh") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Mengunduh")) },
             text = {
                 Column {
                     Text(
@@ -1115,7 +1115,7 @@ fun FileDetailSheet(
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "Proses unduh juga terlihat di tab Transfer.",
+                        net.mangdev.mangdrive.ui.components.t("Proses unduh juga terlihat di tab Transfer."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -1128,16 +1128,16 @@ fun FileDetailSheet(
         var newName by remember { mutableStateOf(file.name) }
         AlertDialog(
             onDismissRequest = { renameFileOpen = false },
-            title = { Text("Ganti nama berkas") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Ganti nama berkas")) },
             text = {
                 Column {
                     androidx.compose.material3.OutlinedTextField(
                         value = newName, onValueChange = { newName = it },
-                        label = { Text("Nama baru") }, singleLine = true,
+                        label = { Text(net.mangdev.mangdrive.ui.components.t("Nama baru")) }, singleLine = true,
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "Nama tampil di MangDrive (disimpan sebagai caption Telegram).",
+                        net.mangdev.mangdrive.ui.components.t("Nama tampil di MangDrive (disimpan sebagai caption Telegram)."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -1151,10 +1151,10 @@ fun FileDetailSheet(
                         toast(error ?: "Nama diganti, muat ulang folder")
                         if (error == null) onDeleted()
                     }
-                }) { Text("Simpan") }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Simpan")) }
             },
             dismissButton = {
-                TextButton(onClick = { renameFileOpen = false }) { Text("Batal") }
+                TextButton(onClick = { renameFileOpen = false }) { Text(net.mangdev.mangdrive.ui.components.t("Batal")) }
             },
         )
     }
@@ -1169,7 +1169,7 @@ fun FileDetailSheet(
             text = {
                 Column {
                     if (targetFolders.isEmpty()) {
-                        Text("Memuat folder…")
+                        Text(net.mangdev.mangdrive.ui.components.t("Memuat folder…"))
                     }
                     targetFolders.forEach { target ->
                         TextButton(onClick = {
@@ -1200,7 +1200,7 @@ fun FileDetailSheet(
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("Hapus berkas?") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Hapus berkas?")) },
             text = { Text("${file.name} akan dihapus dari Telegram untuk semua pihak.") },
             confirmButton = {
                 TextButton(onClick = {

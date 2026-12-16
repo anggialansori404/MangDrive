@@ -214,7 +214,7 @@ fun SyncScreen(
                     )
                 }
                 Text(
-                    "Sinkron Folder",
+                    net.mangdev.mangdrive.ui.components.t("Sinkron Folder"),
                     style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.weight(1f),
                 )
@@ -235,7 +235,7 @@ fun SyncScreen(
                     Mang(MangPose.WAVE, modifier = Modifier.size(110.dp))
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        "Belum ada mapping",
+                        net.mangdev.mangdrive.ui.components.t("Belum ada mapping"),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 }
@@ -297,7 +297,7 @@ fun SyncScreen(
                                     runSync(syncPlan)
                                 }
                             },
-                        ) { Text("Sinkronkan") }
+                        ) { Text(net.mangdev.mangdrive.ui.components.t("Sinkronkan")) }
                         OutlinedButton(
                             enabled = !busy && !demoMode,
                             onClick = {
@@ -307,7 +307,7 @@ fun SyncScreen(
                                     busy = false
                                 }
                             },
-                        ) { Text("Preview") }
+                        ) { Text(net.mangdev.mangdrive.ui.components.t("Preview")) }
                     }
                 }
             }
@@ -320,12 +320,12 @@ fun SyncScreen(
             ) {
                 Icon(Icons.Filled.Add, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
-                Text("Tambah mapping")
+                Text(net.mangdev.mangdrive.ui.components.t("Tambah mapping"))
             }
             if (busy) {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Memproses…",
+                    net.mangdev.mangdrive.ui.components.t("Memproses…"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -342,7 +342,7 @@ fun SyncScreen(
             text = {
                 Column {
                     Text(
-                        "Pilih folder Telegram tujuan:",
+                        net.mangdev.mangdrive.ui.components.t("Pilih folder Telegram tujuan:"),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Spacer(Modifier.height(8.dp))
@@ -388,7 +388,7 @@ fun SyncScreen(
             confirmButton = {},
             dismissButton = {
                 TextButton(onClick = { pendingLocal = null }) {
-                    Text("Batal")
+                    Text(net.mangdev.mangdrive.ui.components.t("Batal"))
                 }
             },
         )
@@ -397,7 +397,7 @@ fun SyncScreen(
     plan?.let { syncPlan ->
         AlertDialog(
             onDismissRequest = { plan = null },
-            title = { Text("Preview rencana") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Preview rencana")) },
             text = {
                 Column {
                     Text("Unggah: ${syncPlan.uploads.size} berkas baru")
@@ -410,17 +410,17 @@ fun SyncScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Text("Hapus remote: tidak (unggah saja)")
+                    Text(net.mangdev.mangdrive.ui.components.t("Hapus remote: tidak (unggah saja)"))
                 }
             },
             confirmButton = {
                 TextButton(onClick = {
                     plan = null
                     runSync(syncPlan)
-                }) { Text("Jalankan") }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Jalankan")) }
             },
             dismissButton = {
-                TextButton(onClick = { plan = null }) { Text("Batal") }
+                TextButton(onClick = { plan = null }) { Text(net.mangdev.mangdrive.ui.components.t("Batal")) }
             },
         )
     }
@@ -428,7 +428,7 @@ fun SyncScreen(
     deleteTarget?.let { mapping ->
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
-            title = { Text("Hapus mapping?") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Hapus mapping?")) },
             text = {
                 Text(
                     "${mapping.localLabel} → ${mapping.folderName} " +
@@ -443,11 +443,11 @@ fun SyncScreen(
                             .cancel(context, mapping.id)
                     }
                     deleteTarget = null
-                }) { Text("Hapus") }
+                }) { Text(net.mangdev.mangdrive.ui.components.t("Hapus")) }
             },
             dismissButton = {
                 TextButton(onClick = { deleteTarget = null }) {
-                    Text("Batal")
+                    Text(net.mangdev.mangdrive.ui.components.t("Batal"))
                 }
             },
         )
