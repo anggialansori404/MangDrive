@@ -1,2 +1,1 @@
-• Audit bilingual menyeluruh semua menu
-• Filter tampil + pagination di tab Files (daftar folder)
+• Pagination Files rapi, chip ikut bahasa

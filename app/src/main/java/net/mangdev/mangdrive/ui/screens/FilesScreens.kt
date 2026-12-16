@@ -193,8 +193,9 @@ fun BerkasScreen(
                     onClick = { folderPage = safeFolderPage - 1 },
                 ) { Text("‹") }
                 Text(
-                    "${safeFolderPage + 1}/$folderPageCount",
+                    "${safeFolderPage + 1} / $folderPageCount",
                     style = MaterialTheme.typography.bodySmall,
+                    maxLines = 1, softWrap = false,
                 )
                 TextButton(
                     enabled = safeFolderPage < folderPageCount - 1,
@@ -859,10 +860,10 @@ private fun FilterChip(label: String, selected: Boolean, onClick: () -> Unit) {
                 else MaterialTheme.colorScheme.secondaryContainer
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 7.dp),
     ) {
         Text(
-            label,
+            net.mangdev.mangdrive.ui.components.t(label),
             maxLines = 1, softWrap = false,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
