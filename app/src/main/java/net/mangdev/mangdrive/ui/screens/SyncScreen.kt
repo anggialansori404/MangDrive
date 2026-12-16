@@ -210,7 +210,7 @@ fun SyncScreen(
                 IconButton(onClick = onBack) {
                     Icon(
                         Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Kembali",
+                        contentDescription = net.mangdev.mangdrive.ui.components.t("Kembali"),
                     )
                 }
                 Text(
@@ -264,7 +264,7 @@ fun SyncScreen(
                         IconButton(onClick = { deleteTarget = mapping }) {
                             Icon(
                                 Icons.Filled.Delete,
-                                contentDescription = "Hapus mapping",
+                                contentDescription = net.mangdev.mangdrive.ui.components.t("Hapus mapping"),
                                 tint = MaterialTheme.colorScheme.error,
                             )
                         }
@@ -339,7 +339,7 @@ fun SyncScreen(
         var interval by remember { mutableStateOf(6) }
         AlertDialog(
             onDismissRequest = { pendingLocal = null },
-            title = { Text("Mapping $label") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Mapping $label")) },
             text = {
                 Column {
                     Text(
@@ -380,7 +380,7 @@ fun SyncScreen(
                             androidx.compose.material3.FilterChip(
                                 selected = interval == hours,
                                 onClick = { interval = hours },
-                                label = { Text("$hours jam") },
+                                label = { Text(net.mangdev.mangdrive.ui.components.t("$hours jam")) },
                             )
                         }
                     }
@@ -401,9 +401,9 @@ fun SyncScreen(
             title = { Text(net.mangdev.mangdrive.ui.components.t("Preview rencana")) },
             text = {
                 Column {
-                    Text("Unggah: ${syncPlan.uploads.size} berkas baru")
-                    Text("Lewati: ${syncPlan.skipped} sudah sama")
-                    Text("Konflik: ${syncPlan.conflicts.size} (tidak ditimpa)")
+                    Text(net.mangdev.mangdrive.ui.components.t("Unggah: ${syncPlan.uploads.size} berkas baru"))
+                    Text(net.mangdev.mangdrive.ui.components.t("Lewati: ${syncPlan.skipped} sudah sama"))
+                    Text(net.mangdev.mangdrive.ui.components.t("Konflik: ${syncPlan.conflicts.size} (tidak ditimpa)"))
                     syncPlan.conflicts.take(5).forEach {
                         Text(
                             "· $it",

@@ -145,7 +145,7 @@ fun BerkasScreen(
                     modifier = Modifier.weight(1f),
                 )
                 IconButton(onClick = { refreshKey++ }) {
-                    Icon(Icons.Filled.Refresh, contentDescription = "Muat ulang")
+                    Icon(Icons.Filled.Refresh, contentDescription = net.mangdev.mangdrive.ui.components.t("Muat ulang"))
                 }
                 net.mangdev.mangdrive.ui.components.ProfileAvatar(
                     tdClient = tdClient, demoMode = demoMode, size = 46.dp,
@@ -212,14 +212,14 @@ fun BerkasScreen(
         } else if (visible.isEmpty()) {
             item {
                 Text(
-                    when {
+                    net.mangdev.mangdrive.ui.components.t(when {
                         query.isNotBlank() ->
                             "Tidak ada folder cocok dengan \"$query\"."
                         !demoMode ->
                             "Folder belum termuat. Periksa koneksi, lalu ketuk " +
                                 "ikon muat ulang di kanan atas."
                         else -> "Belum ada folder. Buat folder baru lewat tombol +."
-                    },
+                    }),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -250,7 +250,7 @@ private fun ContainedSearchBar(query: String, onQuery: (String) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            Icons.Filled.Search, contentDescription = "Cari",
+            Icons.Filled.Search, contentDescription = net.mangdev.mangdrive.ui.components.t("Cari"),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.width(12.dp))
@@ -366,7 +366,7 @@ private fun FolderRow(
             }
             Box {
                 IconButton(onClick = { menuOpen = true }) {
-                    Icon(Icons.Filled.MoreVert, contentDescription = "Opsi folder")
+                    Icon(Icons.Filled.MoreVert, contentDescription = net.mangdev.mangdrive.ui.components.t("Opsi folder"))
                 }
                 androidx.compose.material3.DropdownMenu(
                     expanded = menuOpen,
@@ -383,7 +383,7 @@ private fun FolderRow(
                         )
                     }
                     androidx.compose.material3.DropdownMenuItem(
-                        text = { Text(if (isHidden) "Tampilkan" else "Sembunyikan") },
+                        text = { Text(net.mangdev.mangdrive.ui.components.t(if (isHidden) "Tampilkan" else "Sembunyikan")) },
                         onClick = {
                             menuOpen = false
                             scope.launch {
@@ -528,7 +528,7 @@ fun FolderScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = net.mangdev.mangdrive.ui.components.t("Kembali"))
             }
             Text(
                 folder.name,
@@ -537,7 +537,7 @@ fun FolderScreen(
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             IconButton(onClick = { refreshKey++ }) {
-                Icon(Icons.Filled.Refresh, contentDescription = "Muat ulang")
+                Icon(Icons.Filled.Refresh, contentDescription = net.mangdev.mangdrive.ui.components.t("Muat ulang"))
             }
             IconButton(onClick = onToggleView) {
                 Icon(
@@ -799,7 +799,7 @@ fun FolderScreen(
         }
         AlertDialog(
             onDismissRequest = { bulkMove = false },
-            title = { Text("Pindah ${selectedIds.size} berkas ke") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t("Pindah ${selectedIds.size} berkas ke")) },
             text = {
                 Column {
                     if (targetFolders.isEmpty()) Text(net.mangdev.mangdrive.ui.components.t("Memuat folder…"))
@@ -924,7 +924,7 @@ fun FileThumbnail(file: DriveFile, tdClient: TdClient?, modifier: Modifier = Mod
                     .padding(5.dp),
             ) {
                 Icon(
-                    Icons.Filled.Download, contentDescription = "Belum diunduh",
+                    Icons.Filled.Download, contentDescription = net.mangdev.mangdrive.ui.components.t("Belum diunduh"),
                     tint = MaterialTheme.colorScheme.surface,
                     modifier = Modifier.size(14.dp),
                 )
@@ -1204,7 +1204,7 @@ fun FileDetailSheet(
         }
         AlertDialog(
             onDismissRequest = { moveMode = null },
-            title = { Text(if (move) "Pindah ke folder" else "Salin ke folder") },
+            title = { Text(net.mangdev.mangdrive.ui.components.t(if (move) "Pindah ke folder" else "Salin ke folder")) },
             text = {
                 Column {
                     if (targetFolders.isEmpty()) {
@@ -1240,7 +1240,7 @@ fun FileDetailSheet(
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
             title = { Text(net.mangdev.mangdrive.ui.components.t("Hapus berkas?")) },
-            text = { Text("${file.name} akan dihapus dari Telegram untuk semua pihak.") },
+            text = { Text(net.mangdev.mangdrive.ui.components.t("${file.name} akan dihapus dari Telegram untuk semua pihak.")) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false

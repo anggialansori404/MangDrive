@@ -163,13 +163,13 @@ fun LainnyaScreen(
                 }
                 MenuRow(
                     Icons.Filled.SystemUpdate, net.mangdev.mangdrive.ui.components.t("Periksa pembaruan", "Check for updates"),
-                    "Versi terpasang 0.31.0 · OTA dari GitHub",
+                    "Versi terpasang 0.32.0 · OTA dari GitHub",
                 ) {
                     scope.launch {
                         val info = net.mangdev.mangdrive.data.OtaUpdate.check()
                         if (info == null) {
                             android.widget.Toast.makeText(
-                                context, net.mangdev.mangdrive.ui.components.tr("Sudah versi terbaru (0.31.0)"),
+                                context, net.mangdev.mangdrive.ui.components.tr("Sudah versi terbaru (0.32.0)"),
                                 android.widget.Toast.LENGTH_LONG,
                             ).show()
                         } else {
@@ -177,7 +177,7 @@ fun LainnyaScreen(
                         }
                     }
                 }
-                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 0.31.0 · lisensi GPL-3.0") {
+                MenuRow(Icons.Filled.Info, net.mangdev.mangdrive.ui.components.t("Tentang MangDrive", "About MangDrive"), "Versi 0.32.0 · lisensi GPL-3.0") {
                     showAbout = true
                 }
             }
@@ -327,7 +327,7 @@ fun LainnyaScreen(
                             )
                             Spacer(Modifier.height(8.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                MetaChip("v0.31.0")
+                                MetaChip("v0.32.0")
                                 MetaChip("GPL-3.0")
                             }
                         }
@@ -564,7 +564,7 @@ fun TampilanScreen(
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = net.mangdev.mangdrive.ui.components.t("Kembali"))
                 }
                 Text(net.mangdev.mangdrive.ui.components.t("Tampilan"), style = MaterialTheme.typography.headlineSmall)
             }
@@ -934,7 +934,7 @@ fun AccountScreen(
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = net.mangdev.mangdrive.ui.components.t("Kembali"))
                 }
                 Text(net.mangdev.mangdrive.ui.components.t("Akun Telegram"), style = MaterialTheme.typography.headlineSmall)
             }
@@ -1034,7 +1034,7 @@ fun HistoryScreen(
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = net.mangdev.mangdrive.ui.components.t("Kembali"))
                 }
                 Text(
                     net.mangdev.mangdrive.ui.components.t("Riwayat"), style = MaterialTheme.typography.headlineSmall,
@@ -1136,7 +1136,7 @@ fun HistoryScreen(
                         IconButton(onClick = { deleteTarget = entry }) {
                             Icon(
                                 Icons.Filled.Delete,
-                                contentDescription = "Hapus hasil unduhan",
+                                contentDescription = net.mangdev.mangdrive.ui.components.t("Hapus hasil unduhan"),
                                 tint = MaterialTheme.colorScheme.error,
                             )
                         }

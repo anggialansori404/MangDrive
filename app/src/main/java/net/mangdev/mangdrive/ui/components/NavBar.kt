@@ -199,7 +199,7 @@ private fun WavyNavBar(
                 ) {
                     Icon(
                         Icons.Filled.Add,
-                        contentDescription = "Unggah",
+                        contentDescription = net.mangdev.mangdrive.ui.components.t("Unggah"),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(30.dp),
                     )

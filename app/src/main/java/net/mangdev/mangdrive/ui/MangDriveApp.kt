@@ -277,7 +277,7 @@ fun MangDriveApp(settingsRepository: SettingsRepository, tdClient: TdClient) {
                                     .align(Alignment.BottomEnd)
                                     .padding(end = 20.dp, bottom = 18.dp),
                             ) {
-                                Icon(Icons.Filled.Add, contentDescription = "Unggah")
+                                Icon(Icons.Filled.Add, contentDescription = net.mangdev.mangdrive.ui.components.t("Unggah"))
                             }
                         }
                     }
@@ -361,7 +361,7 @@ fun MangDriveApp(settingsRepository: SettingsRepository, tdClient: TdClient) {
                                 } else otaInfo = null
                             }
                         },
-                    ) { Text(if (otaBusy) "Mengunduh…" else "Unduh & pasang") }
+                    ) { Text(net.mangdev.mangdrive.ui.components.t(if (otaBusy) "Mengunduh…" else "Unduh & pasang")) }
                 },
                 dismissButton = {
                     TextButton(onClick = { otaInfo = null }) { Text(net.mangdev.mangdrive.ui.components.t("Nanti")) }
@@ -558,7 +558,7 @@ private fun UploadSheet(
                     )
                     Icon(
                         Icons.Filled.ArrowDropDown,
-                        contentDescription = "Pilih folder tujuan",
+                        contentDescription = net.mangdev.mangdrive.ui.components.t("Pilih folder tujuan"),
                     )
                 }
             }
@@ -618,7 +618,7 @@ private fun UploadSheet(
                                         ) {
                                             Icon(
                                                 Icons.Filled.Check,
-                                                contentDescription = "Terpilih",
+                                                contentDescription = net.mangdev.mangdrive.ui.components.t("Terpilih"),
                                                 tint = MaterialTheme.colorScheme.primary,
                                             )
                                         }
