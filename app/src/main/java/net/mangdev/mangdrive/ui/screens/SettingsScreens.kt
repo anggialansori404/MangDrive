@@ -251,7 +251,7 @@ fun LainnyaScreen(
                         otaProgress = null
                         if (error != null) {
                             android.widget.Toast.makeText(
-                                context, net.mangdev.mangdrive.ui.components.tr(error, android.widget.Toast.LENGTH_LONG),
+                                context, net.mangdev.mangdrive.ui.components.tr(error), android.widget.Toast.LENGTH_LONG,
                             ).show()
                         }
                     }
@@ -489,7 +489,7 @@ fun LainnyaScreen(
                             username, password,
                         )
                         android.widget.Toast.makeText(
-                            context, net.mangdev.mangdrive.ui.components.tr(error ?: "Proxy aktif", android.widget.Toast.LENGTH_LONG),
+                            context, net.mangdev.mangdrive.ui.components.tr(error ?: "Proxy aktif"), android.widget.Toast.LENGTH_LONG,
                         ).show()
                     }
                 }) { Text(net.mangdev.mangdrive.ui.components.t("Aktifkan")) }
@@ -1164,8 +1164,10 @@ fun HistoryScreen(
                         if (ok) settingsRepository.removeHistory(entry)
                         android.widget.Toast.makeText(
                             context,
-                            net.mangdev.mangdrive.ui.components.tr(if (ok) "Hasil unduhan dihapus"),
-                            else "Gagal menghapus berkas",
+                            net.mangdev.mangdrive.ui.components.tr(
+                                if (ok) "Hasil unduhan dihapus"
+                                else "Gagal menghapus berkas"
+                            ),
                             android.widget.Toast.LENGTH_LONG,
                         ).show()
                     }
