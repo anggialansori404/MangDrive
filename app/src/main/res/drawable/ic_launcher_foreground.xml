@@ -1,16 +1,17 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- Mang: round body, cap, paper plane (launcher colors are fixed by
-         platform convention; in-app Mang follows dynamic color). -->
-    <path android:fillColor="#96CC6C"
-        android:pathData="M54,30 C70,30 80,44 80,60 C80,76 68,86 54,86 C40,86 28,76 28,60 C28,44 38,30 54,30 Z"/>
-    <path android:fillColor="#F7FAE8"
-        android:pathData="M54,62 C63,62 69,68 69,75 C69,82 62,86 54,86 C46,86 39,82 39,75 C39,68 45,62 54,62 Z"/>
+    <!-- B2b: sage folder + M, mustard Telegram-plane badge on sky tile.
+         Safe zone 18..90; folder 24..84, badge centre 76,72 r 13. -->
+    <path android:fillColor="#D7EABD"
+        android:pathData="M24,42 a6,6 0 0,1 6,-6 l14,0 a6,6 0 0,1 6,6 l28,0 a6,6 0 0,1 6,6 l0,26 a6,6 0 0,1 -6,6 l-48,0 a6,6 0 0,1 -6,-6 Z"/>
+    <path android:strokeColor="#0E4A6E" android:strokeWidth="6"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M36,70 L36,50 L48,61 L60,50 L60,70"/>
     <path android:fillColor="#F5B041"
-        android:pathData="M34,42 C38,30 46,24 54,24 C62,24 70,30 74,42 Z"/>
-    <path android:fillColor="#E89A2C"
-        android:pathData="M30,40 L78,40 L78,47 L30,47 Z"/>
-    <path android:fillColor="#191D13"
-        android:pathData="M45,52 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M63,52 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"/>
+        android:pathData="M76,59 a13,13 0 1,0 0.001,0 Z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M68,74 L84,66 L76,80 L74,74.5 Z"/>
+    <path android:fillColor="#D7EABD"
+        android:pathData="M74,74.5 L84,66 L76,80 Z"/>
 </vector>
