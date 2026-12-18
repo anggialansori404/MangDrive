@@ -70,7 +70,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view debug --json assets --jq '.assets[].name' 2>/dev/null | while read -r name; do
-            gh release delete-asset debug "$name" --yes || true
+            if [ "$name" != "version-release.json" ]; then
+              gh release delete-asset debug "$name" --yes || true
+            fi
           done
 
       - name: Publish to debug prerelease
