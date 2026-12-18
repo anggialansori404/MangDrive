@@ -1,3 +1,1 @@
-• OTA jalur release untuk build release
-• Verifikasi ukuran unduhan OTA
-• Fix transfer pause/cancel, PiP, folder unduhan
+• Progres sinkron terlihat + tombol Batalkan sinkron

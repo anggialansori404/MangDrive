@@ -61,7 +61,7 @@ jobs:
           cd app/build/outputs/apk/release
           for f in *.apk; do
             abi=$(echo "$f" | sed -E 's/.*-(armeabi-v7a|arm64-v8a|x86_64)-.*/\1/')
-            mv "$f" "MangDrive-1.0.3-${GITHUB_SHA::7}-$abi-release.apk"
+            mv "$f" "MangDrive-1.0.4-${GITHUB_SHA::7}-$abi-release.apk"
           done
           ls -la
 
@@ -89,5 +89,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           NOTES=$(python3 -c "import json;print(json.dumps(open('release-notes.txt').read().strip()))")
-          printf '{"version":"1.0.3","commit":"%s","apk":"MangDrive-1.0.3-%s-ABI-release.apk","base":"https://github.com/anggialansori404/MangDrive/releases/download/%s/","notes":%s}' "${GITHUB_SHA::7}" "${GITHUB_SHA::7}" "${GITHUB_REF_NAME}" "$NOTES" > version-release.json
+          printf '{"version":"1.0.4","commit":"%s","apk":"MangDrive-1.0.4-%s-ABI-release.apk","base":"https://github.com/anggialansori404/MangDrive/releases/download/%s/","notes":%s}' "${GITHUB_SHA::7}" "${GITHUB_SHA::7}" "${GITHUB_REF_NAME}" "$NOTES" > version-release.json
           gh release upload debug version-release.json --clobber

@@ -49,7 +49,7 @@ class SyncWorker(
                 ).absolutePath,
                 deviceModel = Build.MODEL ?: "Android",
                 systemVersion = "Android ${Build.VERSION.RELEASE}",
-                appVersion = "1.0.3",
+                appVersion = "1.0.4",
             ),
         )
         val ready = withTimeoutOrNull(60_000) {
@@ -89,9 +89,25 @@ class SyncWorker(
         } while (!cursor.isNullOrBlank() && remote.size < 5000)
         val remoteByName = remote.groupBy({ it.first }, { it.second })
 
+        val uploads = local.filter { (_, name, size) ->
+            val sizes = remoteByName[name]
+            size <= 2_000_000_000L && sizes == null
+        }
+        SyncState.start(
+            SyncProgress(
+                mappingId = mapping.id,
+                folderName = mapping.folderName,
+                currentFile = "",
+                done = 0,
+                total = uploads.size,
+                automatic = true,
+            ),
+        )
         var done = 0
         var skipped = 0
-        local.forEach { (uri, name, size) ->
+        for ((uri, name, size) in local) {
+            if (SyncState.cancelRequested) break
+            SyncState.update(name, done, uploads.size)
             val sizes = remoteByName[name]
             when {
                 size > 2_000_000_000L -> Unit
@@ -112,7 +128,7 @@ class SyncWorker(
                                 }
                             target
                         }.getOrNull()
-                    } ?: return@forEach
+                    } ?: continue
                     repository.queueUpload(
                         mapping.chatId, cached.absolutePath, name,
                     )
@@ -133,6 +149,7 @@ class SyncWorker(
                 }
             }
         }
+        SyncState.finish()
         repository.saveSyncMapping(
             mapping.copy(
                 lastSyncEpoch = System.currentTimeMillis() / 1000,
