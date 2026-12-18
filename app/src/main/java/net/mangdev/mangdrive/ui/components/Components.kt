@@ -433,6 +433,11 @@ private val EN_EXTRA = mapOf(
         "Mengunggah ke MangDrive" to "Uploading to MangDrive",
         "Mengunduh dari MangDrive" to "Downloading from MangDrive",
         "Mengantre · " to "Queued · ",
+        "dari " to "of ",
+        "berkas · ke " to "files · to ",
+        "Sinkron dibatalkan: " to "Sync cancelled: ",
+        "berkas terunggah" to "files uploaded",
+        "Membatalkan sinkron…" to "Cancelling sync…",
         "Sedang berjalan" to "In progress",
         "Unggahan dan berkas yang disimpan dari Telegram akan tercatat di sini." to
             "Uploads and files saved from Telegram will be recorded here.",
@@ -590,6 +595,9 @@ private val EN_AUDIT = mapOf(
     "Tidak bisa menulis" to "Cannot write",
     "Unduh folder sebagai ZIP" to "Download folder as ZIP",
     "Folder kosong" to "Folder is empty",
+    "Sinkron berjalan" to "Sync in progress",
+    "Sinkron otomatis berjalan" to "Automatic sync in progress",
+    "Batalkan sinkron" to "Cancel sync",
     "Mapping ditambahkan" to "Mapping added",
     "Terakhir: " to "Last: ",
     "tidak akan disinkronkan lagi. Berkas tidak dihapus." to
@@ -707,6 +715,11 @@ fun tr(message: String): String {
         "Mengunggah ke MangDrive" to "Uploading to MangDrive",
         "Mengunduh dari MangDrive" to "Downloading from MangDrive",
         "Mengantre · " to "Queued · ",
+        "dari " to "of ",
+        "berkas · ke " to "files · to ",
+        "Sinkron dibatalkan: " to "Sync cancelled: ",
+        "berkas terunggah" to "files uploaded",
+        "Membatalkan sinkron…" to "Cancelling sync…",
         "Sedang berjalan" to "In progress",
         "Unggahan dan berkas yang disimpan dari Telegram akan tercatat di sini." to
             "Uploads and files saved from Telegram will be recorded here.",

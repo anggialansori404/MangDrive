@@ -13,7 +13,7 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
-        versionName = "1.0.3"
+        versionName = "1.0.4"
     }
 
     // Owner instruction: BOTH debug and release split per ABI, no universal APK.

@@ -155,9 +155,23 @@ fun SyncScreen(
 
     fun runSync(syncPlan: SyncPlan) {
         busy = true
+        net.mangdev.mangdrive.data.SyncState.start(
+            net.mangdev.mangdrive.data.SyncProgress(
+                mappingId = syncPlan.mapping.id,
+                folderName = syncPlan.mapping.folderName,
+                currentFile = "",
+                done = 0,
+                total = syncPlan.uploads.size,
+                automatic = false,
+            ),
+        )
         scope.launch {
             var done = 0
-            syncPlan.uploads.forEach { file ->
+            for (file in syncPlan.uploads) {
+                if (net.mangdev.mangdrive.data.SyncState.cancelRequested) break
+                net.mangdev.mangdrive.data.SyncState.update(
+                    file.name, done, syncPlan.uploads.size,
+                )
                 val cached = withContext(Dispatchers.IO) {
                     val target = File(context.cacheDir, "sync/${file.name}")
                     target.parentFile?.mkdirs()
@@ -168,7 +182,7 @@ fun SyncScreen(
                             }
                         target
                     }.getOrNull()
-                } ?: return@forEach
+                } ?: continue
                 settingsRepository.queueUpload(
                     syncPlan.mapping.chatId, cached.absolutePath, file.name,
                 )
@@ -193,8 +207,14 @@ fun SyncScreen(
                     fileCount = syncPlan.skipped + done,
                 ),
             )
+            val cancelled =
+                net.mangdev.mangdrive.data.SyncState.cancelRequested
+            net.mangdev.mangdrive.data.SyncState.finish()
             busy = false
-            toast("Sinkron selesai: $done berkas diunggah")
+            toast(
+                if (cancelled) "Sinkron dibatalkan: $done berkas terunggah"
+                else "Sinkron selesai: $done berkas diunggah",
+            )
         }
     }
 
@@ -226,6 +246,50 @@ fun SyncScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+        item {
+            val syncProgress by net.mangdev.mangdrive.data.SyncState.progress
+                .collectAsState()
+            syncProgress?.let { progress ->
+                Surface(
+                    shape = RoundedCornerShape(24.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(Modifier.padding(18.dp)) {
+                        Text(
+                            net.mangdev.mangdrive.ui.components.t(
+                                if (progress.automatic) "Sinkron otomatis berjalan"
+                                else "Sinkron berjalan",
+                            ),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Text(
+                            net.mangdev.mangdrive.ui.components.t(
+                                "${progress.done} dari ${progress.total} berkas · ke ${progress.folderName}",
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                        if (progress.currentFile.isNotBlank()) {
+                            Text(
+                                progress.currentFile,
+                                style = MaterialTheme.typography.bodySmall,
+                                maxLines = 1,
+                            )
+                        }
+                        Spacer(Modifier.height(10.dp))
+                        OutlinedButton(onClick = {
+                            net.mangdev.mangdrive.data.SyncState.requestCancel()
+                            net.mangdev.mangdrive.data.SyncWorker.cancel(
+                                context, progress.mappingId,
+                            )
+                            toast("Membatalkan sinkron…")
+                        }) {
+                            Text(net.mangdev.mangdrive.ui.components.t("Batalkan sinkron"))
+                        }
+                    }
+                }
+            }
         }
         if (mappings.isEmpty()) {
             item {
