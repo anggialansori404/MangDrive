@@ -2,7 +2,7 @@
 
 [![Downloads](https://img.shields.io/github/downloads/anggialansori404/MangDrive/total)](https://github.com/anggialansori404/MangDrive/releases) [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Android-lightgrey)
 
-![MangDrive — Telegram cloud storage for Android](docs/social-preview.png)
+![MangDrive — Telegram cloud storage for Android](docs/banner.png)
 
 **MangDrive turns your Telegram account into free cloud storage for Android** — a Telegram file manager and drive app with folders, upload, download, and preview. *Aplikasi penyimpanan cloud Telegram untuk Android: Pesan Tersimpan dan channel menjadi folder.*
 
