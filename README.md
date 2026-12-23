@@ -1,4 +1,10 @@
-# MangDrive
+# MangDrive — Telegram Cloud Storage for Android
+
+[![Downloads](https://img.shields.io/github/downloads/anggialansori404/MangDrive/total)](https://github.com/anggialansori404/MangDrive/releases) [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Android-lightgrey)
+
+![MangDrive — Telegram cloud storage for Android](docs/social-preview.png)
+
+**MangDrive turns your Telegram account into free cloud storage for Android** — a Telegram file manager and drive app with folders, upload, download, and preview. *Aplikasi penyimpanan cloud Telegram untuk Android: Pesan Tersimpan dan channel menjadi folder.*
 
 Android-first cloud storage drive powered by your own Telegram account.
 Saved Messages is your home folder, and Telegram channels/groups you pick
@@ -135,3 +141,12 @@ FZ-LLC. Konsep terinspirasi
 [caamer20/Telegram-Drive](https://github.com/caamer20/Telegram-Drive);
 implementasi clean-room Android oleh **Anggi Al Ansori (Kang Anggi)**.
 Lisensi GPL-3.0.
+
+---
+
+## More from MangDev
+
+- [JagaPC](https://github.com/anggialansori404/JagaPC) — second-layer antivirus for Windows, USB & download protection
+- [MangDrive](https://github.com/anggialansori404/MangDrive) — Telegram cloud storage for Android
+- [MangArus](https://github.com/anggialansori404/MangArus) — internet speed meter & data-usage monitor for Android
+- [MangCopy](https://github.com/anggialansori404/MangCopy) — fast, reliable file copy for Windows, a TeraCopy alternative
