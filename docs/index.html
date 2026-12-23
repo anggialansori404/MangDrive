@@ -1,62 +1,76 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
+<html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MangDrive — Aplikasi Penyimpanan Cloud Telegram untuk Android</title>
-<meta name="description" content="MangDrive mengubah Telegram Saved Messages dan channel menjadi folder penyimpanan cloud di Android: upload, download, preview file, Material 3 Expressive. Gratis dan open source.">
-<meta property="og:title" content="MangDrive — Aplikasi Penyimpanan Cloud Telegram untuk Android">
-<meta property="og:description" content="MangDrive mengubah Telegram Saved Messages dan channel menjadi folder penyimpanan cloud di Android: upload, download, preview file, Material 3 Expressive. Gratis dan open source.">
-<meta property="og:image" content="https://anggialansori404.github.io/MangDrive/social-preview.png">
-<meta property="og:url" content="https://anggialansori404.github.io/MangDrive/">
+<title>MangDrive — Aplikasi Penyimpanan Cloud Telegram untuk Android</title><link rel="canonical" href="https://bio.mangdev.net/MangDrive/">
+<meta property="og:image" content="https://bio.mangdev.net/MangDrive/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://anggialansori404.github.io/MangDrive/">
+<meta name="description" content="MangDrive mengubah Telegram Saved Messages dan channel menjadi folder penyimpanan cloud di Android: upload, download, preview file, Material 3 Expressive. Gratis dan open source.">
 <style>
-:root{--c:#229ed9}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1c2430;background:#f7f9fb;line-height:1.6}
-.wrap{max-width:860px;margin:0 auto;padding:48px 20px 64px}
-h1{font-size:3rem;margin:0 0 8px;letter-spacing:-.02em}
-.tag{font-size:1.25rem;color:#445;margin:0 0 28px}
-img.hero{width:100%;border-radius:16px;border:1px solid #dde3ea;margin:8px 0 32px}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 36px}
-a.btn{background:var(--c);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:12px}
-a.btn.alt{background:#fff;color:#1c2430;border:1px solid #ccd4de}
-h2{margin:36px 0 12px}ul{padding-left:22px}li{margin:8px 0}
-.meta{color:#667;font-size:.95rem}
-footer{margin-top:56px;padding-top:20px;border-top:1px solid #dde3ea;color:#667;font-size:.95rem}
-footer a{color:var(--c)}
-</style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MangDrive","description":"MangDrive mengubah Telegram Saved Messages dan channel menjadi folder penyimpanan cloud di Android: upload, download, preview file, Material 3 Expressive. Gratis dan open source.","url":"https://anggialansori404.github.io/MangDrive/","downloadUrl":"https://github.com/anggialansori404/MangDrive/releases/latest","author":{"@type":"Person","name":"Anggi Al Ansori"}}
-</script>
-</head>
-<body>
-<main class="wrap">
-<h1>MangDrive</h1>
-<p class="tag">Penyimpanan cloud Telegram untuk Android — Saved Messages &amp; channel jadi folder, seperti Google Drive versi Telegram.</p>
-<div class="btns">
-<a class="btn" href="https://github.com/anggialansori404/MangDrive/releases/latest">Download gratis</a>
-<a class="btn alt" href="https://github.com/anggialansori404/MangDrive">Lihat di GitHub</a>
-</div>
-<img class="hero" src="social-preview.png" alt="MangDrive — MangDrive mengubah Telegram Saved Messages dan channel menjadi folder penyimpanan cloud di Android: upload, download, preview file, Material 3 Expressive. Gratis dan open source." width="1280" height="640">
-<p class="meta">Android · Gratis · Open source (GPL-3.0)</p>
-<h2>Fitur utama</h2>
+*{box-sizing:border-box}
+body{margin:0;background:#EFF2E4;color:#1A1C14;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 80px}
+header{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.brand{display:flex;gap:12px;align-items:center;font-weight:800;font-size:1.15rem}
+.brand img{width:40px;height:40px;border-radius:12px}
+header a{color:#3F6212;text-decoration:none;font-weight:700;font-size:.95rem}
+.hero{padding:56px 0 36px}
+.chip{display:inline-block;background:#D7EABD;color:#3F6212;font-weight:700;font-size:.85rem;padding:7px 16px;border-radius:999px;margin-bottom:20px}
+h1{font-size:clamp(2.4rem,5.5vw,3.8rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 20px}
+h1 .hl{color:#0E4A6E}
+.lead{font-size:1.2rem;color:#5A6050;max-width:680px;margin:0 0 32px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+a.btn{background:#3F6212;color:#fff;text-decoration:none;font-weight:700;padding:15px 32px;border-radius:999px}
+a.btn.alt{background:#FBFCF5;color:#1A1C14;border:1px solid #D8DCC8}
+.meta{color:#5A6050;font-size:.92rem}
+.card{background:#FBFCF5;border:1px solid #D8DCC8;border-radius:28px;padding:28px;margin:26px 0}
+h2{font-size:1.8rem;letter-spacing:-.02em;margin:56px 0 14px}
+ul{padding-left:22px}li{margin:10px 0;color:#33382c}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#FBFCF5;border-radius:20px;overflow:hidden}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #E4E8D4}
+th{color:#5A6050;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+td.yes{color:#3F6212;font-weight:700}
+h3{margin:26px 0 8px}p{color:#33382c}
+footer{margin-top:72px;padding-top:26px;border-top:1px solid #D8DCC8;color:#5A6050;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#3F6212;text-decoration:none;font-weight:700}
+</style></head><body>
+<div class="wrap">
+<header><div class="brand"><img src="icon.svg" alt="Ikon MangDrive">MangDrive</div>
+<nav><a href="https://github.com/anggialansori404/MangDrive">GitHub</a> &nbsp;·&nbsp; <a href="https://bio.mangdev.net/">MangDev</a></nav></header>
+<section class="hero">
+<span class="chip">Penyimpanan cloud Telegram · Android</span>
+<h1>Telegram kamu, <span class="hl">jadi drive pribadi.</span></h1>
+<p class="lead">MangDrive mengubah Saved Messages dan channel Telegram menjadi folder penyimpanan:
+upload, download, preview file — dengan desain Material 3 Expressive yang enak dilihat.</p>
+<div class="btns"><a class="btn" href="https://github.com/anggialansori404/MangDrive/releases/latest">Download gratis</a>
+<a class="btn alt" href="https://github.com/anggialansori404/MangDrive">Lihat source di GitHub</a></div>
+<p class="meta">Android · gratis &amp; open source (GPL-3.0) · update otomatis dari GitHub</p>
+</section>
+
+<div class="card"><h2 style="margin-top:0">Di mana MangDrive membantu</h2>
 <ul>
-<li>Folder dari channel Telegram, file besar sampai split otomatis</li>
-<li>Upload, download, preview video/foto/dokumen langsung di aplikasi</li>
-<li>Enkripsi file AES-256 sebelum upload (opsional)</li>
-<li>Folder Sync: backup folder HP ke Telegram otomatis</li>
-<li>Desain Material 3 Expressive, Bahasa Indonesia &amp; English</li>
-</ul>
-<h2>Cara install</h2>
-<p>Klik <strong>Download gratis</strong> di atas, ambil file rilis terbaru untuk perangkat kamu, lalu install seperti biasa. Update berikutnya datang otomatis dari dalam aplikasi.</p>
-<footer>
-<p>MangDrive dibuat oleh <a href="https://github.com/anggialansori404">Anggi Al Ansori</a> (MangDev), Indonesia.
-Aplikasi lain: <a href="https://anggialansori404.github.io/JagaPC/">JagaPC</a> ·
-<a href="https://anggialansori404.github.io/MangArus/">MangArus</a> ·
-<a href="https://anggialansori404.github.io/MangDrive/">MangDrive</a> ·
-<a href="https://anggialansori404.github.io/MangCopy/">MangCopy</a></p>
-</footer>
-</main>
-</body>
-</html>
+<li><strong>Folder dari channel.</strong> Setiap channel jadi folder; file besar dipecah otomatis melewati batas Telegram.</li>
+<li><strong>Preview langsung.</strong> Video, foto, dan dokumen dibuka di dalam aplikasi, tanpa download penuh dulu.</li>
+<li><strong>Enkripsi AES-256.</strong> File sensitif dienkripsi sebelum upload — Telegram hanya menyimpan ciphertext.</li>
+<li><strong>Folder Sync.</strong> Folder di HP ter-backup otomatis ke Telegram.</li>
+</ul></div>
+
+<div class="card"><h2 style="margin-top:0">Di mana MangDrive tidak</h2>
+<p><strong>MangDrive bukan pengganti backup resmi.</strong> Penyimpanannya menumpang Telegram — untuk arsip
+pribadi dan file besar ini sangat praktis, tapi dokumen yang tidak boleh hilang tetap simpan salinan lain.</p></div>
+
+<h2>Yang bisa dilakukan</h2>
+<table>
+<tr><th>Fitur</th><th>Saved Messages</th><th>Channel</th></tr>
+<tr><td>Upload / download file</td><td class="yes">Ya</td><td class="yes">Ya</td></tr>
+<tr><td>Preview video, foto, dokumen</td><td class="yes">Ya</td><td class="yes">Ya</td></tr>
+<tr><td>Enkripsi AES-256</td><td class="yes">Ya</td><td class="yes">Ya</td></tr>
+<tr><td>Folder Sync otomatis</td><td>—</td><td class="yes">Ya</td></tr>
+</table>
+
+<h2>Pertanyaan</h2>
+<h3>Perlu akun Telegram?</h3><p>Ya — MangDrive memakai akun Telegram kamu sendiri lewat TDLib resmi. Tidak ada server perantara.</p>
+<h3>Ada iklan?</h3><p>Tidak. Gratis, open source, tanpa telemetry.</p>
+
+<footer><div>MangDrive dibuat oleh <a href="https://bio.mangdev.net/">Anggi Al Ansori (MangDev)</a>, Indonesia.</div>
+<div><a href="https://bio.mangdev.net/JagaPC/">JagaPC</a> · <a href="https://bio.mangdev.net/MangArus/">MangArus</a> · <a href="https://bio.mangdev.net/MangCopy/">MangCopy</a></div></footer>
+</div></body></html>
